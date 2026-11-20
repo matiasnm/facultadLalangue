@@ -1,0 +1,69 @@
+---
+/**
+ * Boton — único punto de definición de los botones/enlaces con estilo de botón.
+ *
+ * `variant` fija el aspecto (color, padding, tipografía); `clase` solo recibe
+ * utilidades posicionales (mt-*, self-center, w-fit…) para no duplicar estilos.
+ * Con `href` renderiza un <a>; sin él, un <button>. `flex` cambia el
+ * `inline-block` base por `inline-flex items-center` para botones con ícono.
+ */
+import type { VarianteBoton } from '../data/botones';
+
+interface Props {
+	variant?: VarianteBoton;
+	href?: string;
+	tipo?: 'button' | 'submit' | 'reset';
+	/** Solo utilidades posicionales. */
+	clase?: string;
+	/** Botones con ícono: alinea el contenido en línea. */
+	flex?: boolean;
+	/** 'md' reduce el padding horizontal de lg (px-8) a px-6. */
+	tamano?: 'lg' | 'md';
+	target?: string;
+	rel?: string;
+}
+
+const {
+	variant = 'primario',
+	href,
+	tipo = 'button',
+	clase = '',
+	flex = false,
+	tamano = 'lg',
+	target,
+	rel,
+} = Astro.props;
+
+const estilos: Record<VarianteBoton, string> = {
+	primario:
+		'inline-block rounded-md bg-brand px-8 py-3 font-display text-base font-semibold uppercase tracking-wide text-white transition-colors hover:bg-brand-dark hover:text-white hover:no-underline',
+	invertido:
+		'inline-block rounded-md bg-white px-8 py-3 font-display text-base font-semibold uppercase tracking-wide text-brand transition-colors hover:bg-accent hover:text-white hover:no-underline',
+	acento:
+		'inline-block rounded-md bg-accent px-6 py-3 font-display text-base font-semibold uppercase tracking-wide text-night transition-colors hover:bg-brand hover:text-white hover:no-underline',
+	'acento-claro':
+		'inline-block rounded-md bg-accent px-8 py-3 font-display text-base font-semibold uppercase tracking-wide text-night transition-colors hover:bg-white hover:text-brand hover:no-underline',
+	chico:
+		'inline-flex rounded-md border border-brand bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent hover:no-underline',
+	compacto:
+		'inline-flex items-center gap-2 rounded-md bg-brand px-6 py-2.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand-dark hover:no-underline',
+	beca: 'self-center rounded-[3px] bg-brand-dark px-8 py-4 text-center text-base font-extrabold uppercase leading-none text-white transition-colors duration-300 hover:bg-brand hover:no-underline focus:bg-brand focus:no-underline motion-reduce:transition-none',
+	link: 'inline-flex items-center gap-2 text-sm font-semibold text-brand transition-colors hover:text-accent hover:no-underline',
+};
+
+const estilo = estilos[variant]
+	.replace('inline-block', flex ? 'inline-flex items-center' : 'inline-block')
+	.replace('px-8 py-3', tamano === 'md' ? 'px-6 py-3' : 'px-8 py-3');
+
+const Etiqueta = href ? 'a' : 'button';
+---
+
+<Etiqueta
+	href={href}
+	type={href ? undefined : tipo}
+	target={href ? target : undefined}
+	rel={href ? rel : undefined}
+	class={`${estilo} ${clase}`.trim()}
+>
+	<slot />
+</Etiqueta>

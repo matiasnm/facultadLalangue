@@ -10,6 +10,7 @@
  * El destino por defecto es la raíz del sitio respetando la base pública.
  */
 import { base } from '../lib/link';
+import Boton from './Boton.astro';
 
 interface Props {
 	/** 'link' (default) = back-link con flecha; 'boton' = botón del 404. */
@@ -25,18 +26,12 @@ const { variant = 'link', href = base || '/', label = 'Volver al inicio' } = Ast
 
 {
 	variant === 'boton' ? (
-		<a
-			href={href}
-			class="mt-8 rounded-md bg-accent px-6 py-3 font-display text-base font-semibold uppercase tracking-wide text-night transition-colors hover:bg-brand hover:text-white hover:no-underline"
-		>
+		<Boton variant="acento" clase="mt-8" href={href}>
 			{label}
-		</a>
+		</Boton>
 	) : (
-		<a
-			href={href}
-			class="inline-flex items-center gap-2 text-sm font-semibold text-brand transition-colors hover:text-accent hover:no-underline"
-		>
+		<Boton variant="link" href={href}>
 			<span aria-hidden="true">←</span> {label}
-		</a>
+		</Boton>
 	)
 }

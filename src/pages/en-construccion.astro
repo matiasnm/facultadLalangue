@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { base } from '../lib/link';
+import VolverInicio from '../components/VolverInicio.astro';
 ---
 
 <Layout title="En construcción — Facultad Lalangue">
@@ -15,11 +15,6 @@ import { base } from '../lib/link';
 			La Agenda estará disponible próximamente. Muy pronto vas a poder ver
 			aquí las actividades, seminarios y próximos encuentros de la Facultad.
 		</p>
-		<a
-			href={base || '/'}
-			class="mt-8 rounded-md bg-accent px-6 py-3 font-display text-base font-semibold uppercase tracking-wide text-night transition-colors hover:bg-brand hover:text-white hover:no-underline"
-		>
-			Volver al inicio
-		</a>
+		<VolverInicio variant="boton" />
 	</div>
 </Layout>

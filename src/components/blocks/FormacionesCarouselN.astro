@@ -4,6 +4,7 @@ import 'swiper/css';
 import 'swiper/css/a11y';
 import { link } from '../../lib/link.ts';
 import IconoChevron from '../IconoChevron.astro';
+import Boton from '../Boton.astro';
 import {Image} from "astro:assets";
 
 const imageFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/images/formaciones/*.{jpeg,jpg,png,webp}', { eager: true });
@@ -93,7 +94,7 @@ const slides = [...slideItems];
       </div>
       <button class="formaciones-n-pause sr-only absolute focus-visible:not-sr-only focus-visible:absolute focus-visible:right-2.5 focus-visible:bottom-0 focus-visible:z-2 focus-visible:bg-[#5b1133] focus-visible:px-3 focus-visible:py-2 focus-visible:[font:inherit] focus-visible:text-white" type="button" aria-pressed="false">Pausar carrusel</button>
     </formaciones-carousel-n>
-    <a class="self-center rounded-[3px] bg-[#5b1133] px-8 py-4 text-center text-base font-extrabold uppercase leading-none text-[#fffafa] transition-colors duration-300 hover:bg-[#65002a] hover:no-underline focus:bg-[#65002a] focus:no-underline motion-reduce:transition-none" href="https://go.facultadlalangue.com/entrevista-directa">Postulate para una beca</a>
+    <Boton variant="beca" href="https://go.facultadlalangue.com/entrevista-directa">Postulate para una beca</Boton>
   </div>
 </section>
 

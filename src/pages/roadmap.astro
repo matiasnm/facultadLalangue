@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Sample from '../components/Sample.astro';
+import Botones from '../components/roadmap/Botones.astro';
 import Isotipo from '../components/Isotipo.astro';
 import IsotipoBandera from '../components/IsotipoBandera.astro';
 import LogoTexto from '../components/LogoTexto.astro';
@@ -12,7 +13,7 @@ import { facultadSecciones } from '../data/facultad';
 import { plantelSecciones } from '../data/plantel';
 import { paletas, defaultTokens } from '../data/paletas';
 import { base, link } from '../lib/link';
-const lastUpdated = '2026-09-14';
+const lastUpdated = '2026-11-20';
 
 // Ejemplo de la tarjeta "dirigido-a" con texto placeholder (a reemplazar).
 const dirigidoAEjemplo = dirigidoA(
@@ -1815,6 +1816,9 @@ const samples: Record<string, string> = {
 				}
 			</div>
 		</section>
+
+		<!-- ================= Botones ================= -->
+		<Botones />
 
 		<!-- ================= Beneficios exclusivos alumnos ================= -->
 		<section class="mt-16 border-t border-divider/40 pt-16">

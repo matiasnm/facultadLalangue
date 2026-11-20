@@ -13,6 +13,7 @@ import Plantel from '../components/blocks/Plantel.astro';
 import BloqueRender from '../components/formacion/BloqueRender.astro';
 import ComponenteComun from '../components/formacion/ComponenteComun.astro';
 import ModalPersona from '../components/ModalPersona.astro';
+import Boton from '../components/Boton.astro';
 import { homeSecciones } from '../data/home';
 ---
 
@@ -50,12 +51,9 @@ import { homeSecciones } from '../data/home';
 					global.
 				</p>
 				<div class="mt-10 flex flex-wrap gap-4">
-					<a
-						href="#formaciones"
-						class="rounded-md bg-white px-6 py-3 font-display text-base font-semibold uppercase tracking-wide text-brand transition-colors hover:bg-accent hover:text-white hover:no-underline"
-					>
+					<Boton variant="invertido" tamano="md" href="#formaciones">
 						Explorar formaciones
-					</a>
+					</Boton>
 				</div>
 			</div>
 			<!-- Placeholder del fondo del hero (reemplazar por imagen real) -->

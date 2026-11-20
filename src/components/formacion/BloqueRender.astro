@@ -11,6 +11,7 @@
 import Rico from './Rico.astro';
 import Contador from './Contador.astro';
 import Avatar from '../Avatar.astro';
+import Boton from '../Boton.astro';
 import IconoChevron from '../IconoChevron.astro';
 import LogoCarrusel from './LogoCarrusel.astro';
 import Lema from './Lema.astro';
@@ -219,13 +220,14 @@ const iconosFacultad: Record<IconoFacultad, string> = {
 			<>
 				<h2 class="mt-8">{b.cierre.encabezado}</h2>
 				<p class="mt-3 text-lg font-medium text-ink-strong">{b.cierre.texto}</p>
-				<a
+				<Boton
+					variant="primario"
+					clase="mt-6"
 					href={link(b.cierre.accion.href)}
-					class="mt-6 inline-block rounded-md bg-brand px-8 py-3 font-display text-base font-semibold uppercase tracking-wide text-white transition-colors hover:bg-brand-dark hover:text-white hover:no-underline"
 					{...(/^https?:\/\//.test(b.cierre.accion.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
 				>
 					{b.cierre.accion.etiqueta}
-				</a>
+				</Boton>
 			</>
 		) : (
 			<p class="mt-2 text-sm text-ink/70">{b.nota}</p>
@@ -331,12 +333,9 @@ const iconosFacultad: Record<IconoFacultad, string> = {
 			<h2 class="text-white">{b.titulo}</h2>
 			{b.subtitulo && <p class="mt-2 text-white/85">{b.subtitulo}</p>}
 			{b.acciones.map((a) => (
-				<a
-					href={link(a.href)}
-					class="mt-6 inline-block rounded-md bg-white px-8 py-3 font-display text-base font-semibold uppercase tracking-wide text-brand transition-colors hover:bg-accent hover:text-white hover:no-underline"
-				>
+				<Boton variant="invertido" clase="mt-6" href={link(a.href)}>
 					{a.etiqueta}
-				</a>
+				</Boton>
 			))}
 		</div>
 	</section>
@@ -347,13 +346,13 @@ const iconosFacultad: Record<IconoFacultad, string> = {
 {b.tipo === 'enlace' && (
 	<p class={b.boton ? 'mt-6 text-center' : 'mt-6'}>
 		{b.boton ? (
-			<a
+			<Boton
+				variant="primario"
 				href={link(b.href)}
-				class="inline-block rounded-md bg-brand px-8 py-3 font-display text-base font-semibold uppercase tracking-wide text-white transition-colors hover:bg-brand-dark hover:text-white hover:no-underline"
 				{...(/^https?:\/\//.test(b.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
 			>
 				{b.etiqueta}
-			</a>
+			</Boton>
 		) : (
 			<a
 				href={link(b.href)}
@@ -393,13 +392,14 @@ const iconosFacultad: Record<IconoFacultad, string> = {
 				))}
 			</div>
 			{b.boton && (
-				<a
+				<Boton
+					variant="chico"
+					clase="mt-4"
 					href={link(b.boton.href)}
-					class="mt-4 inline-flex rounded-md border border-brand bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent hover:no-underline"
 					{...(/^https?:\/\//.test(b.boton.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
 				>
 					{b.boton.etiqueta}
-				</a>
+				</Boton>
 			)}
 		</div>
 	</article>
@@ -578,13 +578,14 @@ const iconosFacultad: Record<IconoFacultad, string> = {
 		{/* Cierre centrado sobre la banda vino (texto blanco + botón acento) */}
 		<div class="mx-auto mt-10 max-w-5xl text-center">
 			<Rico texto={b.pie.texto} class="text-lg font-semibold text-white" />
-			<a
+			<Boton
+				variant="acento-claro"
+				clase="mt-6"
 				href={link(b.pie.boton.href)}
-				class="mt-6 inline-block rounded-md bg-accent px-8 py-3 font-display text-base font-semibold uppercase tracking-wide text-night transition-colors hover:bg-white hover:text-brand hover:no-underline"
 				{...(/^https?:\/\//.test(b.pie.boton.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
 			>
 				{b.pie.boton.etiqueta}
-			</a>
+			</Boton>
 		</div>
 	</div>
 )}
@@ -1102,12 +1103,9 @@ const iconosFacultad: Record<IconoFacultad, string> = {
 		{b.enlace && (
 			<div class="contenedor">
 				<p class="mb-0 mt-12 text-center">
-					<a
-						href={link(b.enlace.href)}
-						class="inline-flex items-center rounded-md bg-brand px-8 py-3 font-display text-base font-semibold uppercase tracking-wide text-white transition-colors hover:bg-brand-dark hover:no-underline"
-					>
+					<Boton variant="primario" flex href={link(b.enlace.href)}>
 						{b.enlace.etiqueta}
-					</a>
+					</Boton>
 				</p>
 			</div>
 		)}
@@ -1171,14 +1169,16 @@ const iconosFacultad: Record<IconoFacultad, string> = {
 						</p>
 					)}
 					{b.enlace && (
-						<a
+						<Boton
+							variant="primario"
+							flex
+							clase="mt-8"
 							href={link(b.enlace.href)}
 							target="_blank"
 							rel="noopener"
-							class="mt-8 inline-flex items-center rounded-md bg-brand px-8 py-3 font-display text-base font-semibold uppercase tracking-wide text-white transition-colors hover:bg-brand-dark hover:no-underline"
 						>
 							{b.enlace.etiqueta}
-						</a>
+						</Boton>
 					)}
 				</div>
 				{/* Columna derecha: el diploma de muestra (figura con su propia nota). */}
@@ -1256,12 +1256,13 @@ const iconosFacultad: Record<IconoFacultad, string> = {
 						}
 						return <p class="mb-0 text-brand/85">{linea}</p>;
 					})}
-					<a
+					<Boton
+						variant="primario"
+						clase="mt-4"
 						href="https://go.facultadlalangue.com/entrevista-directa"
-						class="mt-4 inline-block rounded-md bg-brand px-8 py-3 font-display text-base font-semibold uppercase tracking-wide text-white transition-colors hover:bg-brand-dark hover:no-underline"
 					>
 						Agendar entrevista de admisión
-					</a>
+					</Boton>
 				</div>
 			</div>
 		</div>
@@ -1299,13 +1300,15 @@ const iconosFacultad: Record<IconoFacultad, string> = {
 								<li class="py-2.5">{f}</li>
 							))}
 						</ul>
-						<a
+						<Boton
+							variant="primario"
+							flex
+							clase="mt-6 self-center"
 							href={link(p.href)}
-							class="mt-6 inline-block self-center rounded-md bg-brand px-8 py-3 font-display text-base font-semibold uppercase tracking-wide text-white transition-colors hover:bg-brand-dark hover:no-underline"
 							{...(p.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
 						>
 							Inscribirme
-						</a>
+						</Boton>
 					</li>
 				))}
 			</ul>
@@ -1345,17 +1348,17 @@ const iconosFacultad: Record<IconoFacultad, string> = {
 						loading="lazy"
 					/>
 				</a>
-				<a
+				<Boton
+					variant="compacto"
 					href={link(b.video.href)}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="inline-flex items-center gap-2 rounded-md bg-brand px-6 py-2.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-brand-dark hover:no-underline"
 				>
 					<svg viewBox="0 0 24 24" fill="currentColor" class="size-4" aria-hidden="true">
 						<path d="M8 5.5v13l11-6.5z" />
 					</svg>
 					{b.etiqueta}
-				</a>
+				</Boton>
 			</div>
 		</div>
 	</div>
