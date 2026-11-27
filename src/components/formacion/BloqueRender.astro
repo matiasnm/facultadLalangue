@@ -15,12 +15,17 @@ import Boton from '../Boton.astro';
 import IconoChevron from '../IconoChevron.astro';
 import LogoCarrusel from './LogoCarrusel.astro';
 import Lema from './Lema.astro';
-import PersonaCard from './PersonaCard.astro';
 import BloqueBeneficio from './BloqueBeneficio.astro';
+import BloqueBeneficios from './BloqueBeneficios.astro';
+import BloqueCarruselLogos from './BloqueCarruselLogos.astro';
 import BloqueChips from './BloqueChips.astro';
 import BloqueCita from './BloqueCita.astro';
 import BloqueContadores from './BloqueContadores.astro';
+import BloqueEnlace from './BloqueEnlace.astro';
+import BloqueEquipo from './BloqueEquipo.astro';
 import BloqueFaq from './BloqueFaq.astro';
+import BloqueLista from './BloqueLista.astro';
+import BloquePersona from './BloquePersona.astro';
 import BloqueTexto from './BloqueTexto.astro';
 import BloqueTitulo from './BloqueTitulo.astro';
 // Auto-import para el bloque `columnas`: dibuja bloques anidados reutilizando
@@ -90,33 +95,9 @@ const iconosFacultad: Record<IconoFacultad, string> = {
 {/* Lista — numerada, con bullets o con el check en círculo del sitio.
      conIconos solo aplica a las no numeradas (los ítems de "prácticas
      supervisadas" llevan el mismo check que dirigido-a y admisión). */}
-{b.tipo === 'lista' &&
-	(b.ordenada ? (
-		<ol class="mt-6 max-w-3xl space-y-2 text-content leading-relaxed text-ink/85">
-			{b.items.map((it) => (
-				<li>
-					<Rico texto={it} />
-				</li>
-			))}
-		</ol>
-	) : b.conIconos ? (
-		<ul class="mt-6 flex max-w-3xl list-none flex-col gap-3 p-0 text-content leading-relaxed text-ink/85">
-			{b.items.map((it) => (
-				<li class="flex items-start gap-3">
-					<span set:html={checkIcon} />
-					<Rico texto={it} />
-				</li>
-			))}
-		</ul>
-	) : (
-		<ul class="mt-6 max-w-3xl space-y-2 text-content leading-relaxed text-ink/85">
-			{b.items.map((it) => (
-				<li>
-					<Rico texto={it} />
-				</li>
-			))}
-		</ul>
-	))}
+{b.tipo === 'lista' && (
+	<BloqueLista items={b.items} ordenada={b.ordenada} conIconos={b.conIconos} checkIcon={checkIcon} />
+)}
 
 {/* Chips — insignias, sellos o lemas */}
 {b.tipo === 'chips' && <BloqueChips items={b.items} variante={b.variante} />}
@@ -146,27 +127,7 @@ const iconosFacultad: Record<IconoFacultad, string> = {
      - Títulos enumerados 1., 2., 3., … según su posición en el grid (igual
        que el original).
      - Sin border radius. */}
-{b.tipo === 'beneficios' && (
-	<ul
-		class={`mt-6 grid list-none auto-rows-fr gap-px border border-divider/30 bg-divider/40 p-0 ${
-			b.columnas === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'
-		}`}
-	>
-		{b.items.map((bf, i) => (
-			<li class="group relative flex flex-col gap-1 bg-surface p-4 transition-colors duration-300 hover:bg-white">
-				<h4 class="text-lg font-semibold text-ink-strong">{i + 1}. {bf.titulo}</h4>
-				<p class="mt-1 text-xs font-semibold uppercase tracking-widest text-accent/70">{bf.subtitulo}</p>
-				<p class="mt-2 flex-1 text-content leading-relaxed text-ink/80">{bf.descripcion}</p>
-				<span class="mt-4 block text-right font-display text-2xl font-semibold text-brand line-through">{bf.precio}</span>
-				{/* Línea inferior que se expande al hover (igual que el original: vino/brand). */}
-				<span
-					class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-brand transition-transform duration-300 ease-out group-hover:scale-x-100"
-					aria-hidden="true"
-				/>
-			</li>
-		))}
-	</ul>
-)}
+{b.tipo === 'beneficios' && <BloqueBeneficios items={b.items} columnas={b.columnas} />}
 
 {/* Total de beneficios — tarjeta destacada con contador animado (€1.363,
      igual que el original: contador con prefijo €, miles con punto). */}
@@ -275,81 +236,30 @@ const iconosFacultad: Record<IconoFacultad, string> = {
 {/* Enlace — link destacado del cuerpo (programa, checkout, entrevista…).
      Con boton: true se renderiza como botón sólido (brand), estilo CTA. */}
 {b.tipo === 'enlace' && (
-	<p class={b.boton ? 'mt-6 text-center' : 'mt-6'}>
-		{b.boton ? (
-			<Boton
-				variant="primario"
-				href={link(b.href)}
-				{...(/^https?:\/\//.test(b.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-			>
-				{b.etiqueta}
-			</Boton>
-		) : (
-			<a
-				href={link(b.href)}
-				class="font-semibold text-brand underline underline-offset-4 transition-colors hover:text-accent"
-				{...(/^https?:\/\//.test(b.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-			>
-				{b.etiqueta}
-			</a>
-		)}
-	</p>
+	<BloqueEnlace etiqueta={b.etiqueta} href={b.href} boton={b.boton} />
 )}
 
 {/* Persona — perfil de docente/comité con foto (o avatar), título y bio.
      Con foto: retrato vertical grande (~450px) a la izquierda, texto a la derecha. */}
 {b.tipo === 'persona' && (
-	<article
-		class={`mt-6 flex flex-col gap-6 ${
-			b.foto ? 'lg:flex-row lg:items-start' : 'sm:flex-row sm:items-start'
-		}`}
-	>
-		{b.foto ? (
-			<img
-				src={link(b.foto)}
-				alt={b.nombre}
-				class="mx-auto aspect-[4/5] w-[min(450px,100%)] shrink-0 rounded-2xl object-cover shadow-sm lg:mx-0"
-				loading="lazy"
-			/>
-		) : (
-			<Avatar name={b.nombre} class="h-24 w-24 text-2xl" />
-		)}
-		<div class="min-w-0 flex-1">
-			<h4 class="text-lg font-semibold text-ink-strong">{b.nombre}</h4>
-			{b.titulo && <p class="text-sm font-medium text-muted">{b.titulo}</p>}
-			<div class="mt-2 space-y-2">
-				{b.bio.map((p) => (
-					<Rico texto={p} class="text-content leading-relaxed text-ink/80" />
-				))}
-			</div>
-			{b.boton && (
-				<Boton
-					variant="chico"
-					clase="mt-4"
-					href={link(b.boton.href)}
-					{...(/^https?:\/\//.test(b.boton.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-				>
-					{b.boton.etiqueta}
-				</Boton>
-			)}
-		</div>
-	</article>
+	<BloquePersona
+		nombre={b.nombre}
+		titulo={b.titulo}
+		bio={b.bio}
+		foto={b.foto}
+		boton={b.boton}
+	/>
 )}
 
 {/* Equipo — grid de personas (decana, directores, comité, plantel).
      Con `modal` las cards son botones que abren el popup de perfil. */}
 {b.tipo === 'equipo' && (
-	<ul
-		class={`mt-6 grid list-none gap-6 p-0 sm:grid-cols-2 ${
-			b.columnas === 2 ? 'lg:grid-cols-2' : b.columnas === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
-		}`}
-	>
-		{b.personas.map((p) => (
-			<li>
-				<PersonaCard persona={p} modal={b.modal} fotoGrande={b.fotoGrande} />
-			</li>
-		))}
-	</ul>
+	<BloqueEquipo
+		personas={b.personas}
+		columnas={b.columnas}
+		modal={b.modal}
+		fotoGrande={b.fotoGrande}
+	/>
 )}
 
 {/* Tarjetas — cards con imagen de fondo opcional, título (opcional), descripción
@@ -528,9 +438,7 @@ const iconosFacultad: Record<IconoFacultad, string> = {
      externo (pestaña nueva) sin estilos propios. El diseño vive en
      LogoCarrusel.astro (también usado por los logos de la sección
      `profesores`). */}
-{b.tipo === 'carrusel-logos' && (
-	<LogoCarrusel logos={b.logos} label="Instituciones asociadas" />
-)}
+{b.tipo === 'carrusel-logos' && <BloqueCarruselLogos logos={b.logos} />}
 {/* Carrusel — slider horizontal con flechas y automovimiento. Reutiliza el
      script del slider de `profesores` (mismos data-*). Variante 'personas':
      retratos (aspect 4/5) con nombre + rol; con `modal` cada tarjeta abre el

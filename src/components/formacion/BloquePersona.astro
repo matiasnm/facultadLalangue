@@ -1,0 +1,52 @@
+---
+import Avatar from '../Avatar.astro';
+import Boton from '../Boton.astro';
+import Rico from './Rico.astro';
+import { link } from '../../lib/link';
+
+interface Props {
+	nombre: string;
+	titulo?: string;
+	bio: string[];
+	foto?: string;
+	boton?: { etiqueta: string; href: string };
+}
+
+const { nombre, titulo, bio, foto, boton } = Astro.props;
+---
+
+<article
+	class={`mt-6 flex flex-col gap-6 ${
+		foto ? 'lg:flex-row lg:items-start' : 'sm:flex-row sm:items-start'
+	}`}
+>
+	{foto ? (
+		<img
+			src={link(foto)}
+			alt={nombre}
+			class="mx-auto aspect-[4/5] w-[min(450px,100%)] shrink-0 rounded-2xl object-cover shadow-sm lg:mx-0"
+			loading="lazy"
+		/>
+	) : (
+		<Avatar name={nombre} class="h-24 w-24 text-2xl" />
+	)}
+	<div class="min-w-0 flex-1">
+		<h4 class="text-lg font-semibold text-ink-strong">{nombre}</h4>
+		{titulo && <p class="text-sm font-medium text-muted">{titulo}</p>}
+		<div class="mt-2 space-y-2">
+			{bio.map((p) => (
+				<Rico texto={p} class="text-content leading-relaxed text-ink/80" />
+			))}
+		</div>
+		{boton && (
+			<Boton
+				variant="chico"
+				clase="mt-4"
+				href={link(boton.href)}
+				{...(/^https?:\/\//.test(boton.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+			>
+				{boton.etiqueta}
+			</Boton>
+		)}
+	</div>
+</article>

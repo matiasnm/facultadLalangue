@@ -1,0 +1,29 @@
+---
+import Boton from '../Boton.astro';
+import { link } from '../../lib/link';
+
+interface Props {
+	etiqueta: string;
+	href: string;
+	boton?: boolean;
+}
+
+const { etiqueta, href, boton } = Astro.props;
+const externo = /^https?:\/\//.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<p class={boton ? 'mt-6 text-center' : 'mt-6'}>
+	{boton ? (
+		<Boton variant="primario" href={link(href)} {...externo}>
+			{etiqueta}
+		</Boton>
+	) : (
+		<a
+			href={link(href)}
+			class="font-semibold text-brand underline underline-offset-4 transition-colors hover:text-accent"
+			{...externo}
+		>
+			{etiqueta}
+		</a>
+	)}
+</p>

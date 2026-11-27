@@ -1,0 +1,24 @@
+---
+import PersonaCard from './PersonaCard.astro';
+
+interface Props {
+	personas: { nombre: string; titulo?: string; bio?: string[]; foto?: string }[];
+	columnas?: 2 | 3 | 4;
+	modal?: boolean;
+	fotoGrande?: boolean;
+}
+
+const { personas, columnas, modal, fotoGrande } = Astro.props;
+---
+
+<ul
+	class={`mt-6 grid list-none gap-6 p-0 sm:grid-cols-2 ${
+		columnas === 2 ? 'lg:grid-cols-2' : columnas === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+	}`}
+>
+	{personas.map((p) => (
+		<li>
+			<PersonaCard persona={p} modal={modal} fotoGrande={fotoGrande} />
+		</li>
+	))}
+</ul>

@@ -1,0 +1,11 @@
+---
+import LogoCarrusel from './LogoCarrusel.astro';
+
+interface Props {
+	logos: { src: string; alt: string; href?: string }[];
+}
+
+const { logos } = Astro.props;
+---
+
+<LogoCarrusel logos={logos} label="Instituciones asociadas" />

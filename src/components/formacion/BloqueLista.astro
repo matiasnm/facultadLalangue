@@ -1,0 +1,39 @@
+---
+import Rico from './Rico.astro';
+
+interface Props {
+	items: string[];
+	ordenada?: boolean;
+	conIconos?: boolean;
+	checkIcon: string;
+}
+
+const { items, ordenada, conIconos, checkIcon } = Astro.props;
+---
+
+{ordenada ? (
+	<ol class="mt-6 max-w-3xl space-y-2 text-content leading-relaxed text-ink/85">
+		{items.map((it) => (
+			<li>
+				<Rico texto={it} />
+			</li>
+		))}
+	</ol>
+) : conIconos ? (
+	<ul class="mt-6 flex max-w-3xl list-none flex-col gap-3 p-0 text-content leading-relaxed text-ink/85">
+		{items.map((it) => (
+			<li class="flex items-start gap-3">
+				<span set:html={checkIcon} />
+				<Rico texto={it} />
+			</li>
+		))}
+	</ul>
+) : (
+	<ul class="mt-6 max-w-3xl space-y-2 text-content leading-relaxed text-ink/85">
+		{items.map((it) => (
+			<li>
+				<Rico texto={it} />
+			</li>
+		))}
+	</ul>
+)}

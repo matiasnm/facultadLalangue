@@ -1,0 +1,27 @@
+---
+interface Props {
+	items: { titulo: string; subtitulo: string; descripcion: string; precio: string }[];
+	columnas?: 2 | 3;
+}
+
+const { items, columnas } = Astro.props;
+---
+
+<ul
+	class={`mt-6 grid list-none auto-rows-fr gap-px border border-divider/30 bg-divider/40 p-0 ${
+		columnas === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'
+	}`}
+>
+	{items.map((bf, i) => (
+		<li class="group relative flex flex-col gap-1 bg-surface p-4 transition-colors duration-300 hover:bg-white">
+			<h4 class="text-lg font-semibold text-ink-strong">{i + 1}. {bf.titulo}</h4>
+			<p class="mt-1 text-xs font-semibold uppercase tracking-widest text-accent/70">{bf.subtitulo}</p>
+			<p class="mt-2 flex-1 text-content leading-relaxed text-ink/80">{bf.descripcion}</p>
+			<span class="mt-4 block text-right font-display text-2xl font-semibold text-brand line-through">{bf.precio}</span>
+			<span
+				class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-brand transition-transform duration-300 ease-out group-hover:scale-x-100"
+				aria-hidden="true"
+			/>
+		</li>
+	))}
+</ul>
