@@ -54,11 +54,11 @@ const docentes = (await Promise.all(entradas
     <p class="text-xs font-semibold uppercase tracking-widest text-accent">Plantel</p>
     <h2 id="plantel-titulo" class="mt-0 first:mt-0">Un equipo docente de renombre</h2>
     <div class="mt-6 space-y-3">
-        <p class="max-w-3xl text-[0.9375rem] leading-relaxed text-ink/85">
+        <p class="max-w-3xl text-content leading-relaxed text-ink/85">
             El equipo docente Lalangue está compuesto por <strong>profesionales de renombre</strong>
             con amplia experiencia en psicoanálisis, psicoterapia e investigación.
         </p>
-        <p class="max-w-3xl text-[0.9375rem] leading-relaxed text-ink/85">
+        <p class="max-w-3xl text-content leading-relaxed text-ink/85">
             En Lalangue, no solo aprenderás teoría, sino que contarás con el acompañamiento
             de especialistas que te guiarán en cada etapa de tu formación.
         </p>
@@ -150,8 +150,8 @@ const docentes = (await Promise.all(entradas
 <style>
     .plantel-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
     .plantel-controls { display: flex; gap: 8px; flex-shrink: 0; }
-    .plantel-nav { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 10px 16px; border: 1px solid #5b11332b; border-radius: 999px; color: #5b1133; background: transparent; font: inherit; font-size: 12px; cursor: pointer; transition: background .2s, color .2s; }
-    .plantel-nav:hover:not(:disabled) { background: #5b1133; color: white; }
+    .plantel-nav { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 10px 16px; border: 1px solid color-mix(in srgb, var(--color-brand-dark) 17%, transparent); border-radius: 999px; color: var(--color-brand-dark); background: transparent; font: inherit; font-size: 12px; cursor: pointer; transition: background .2s, color .2s; }
+    .plantel-nav:hover:not(:disabled) { background: var(--color-brand-dark); color: white; }
     .plantel-nav:disabled { opacity: .3; cursor: default; }
     .plantel-viewport { width: calc(100% + max(20px, (100vw - 100%) / 2)); margin-inline: 0; padding: 16px 0 32px; overflow: hidden; }
     .plantel-track { margin: 0; padding: 0; list-style: none; }
@@ -165,8 +165,8 @@ const docentes = (await Promise.all(entradas
     .plantel-caption { position: absolute; z-index: 1; inset: auto 20px 24px; display: grid; gap: 8px; }
     .plantel-name { font-family: var(--font-display, Georgia, serif); font-size: clamp(20px, 1.7vw, 26px); font-weight: 600; line-height: 1.15; }
     .plantel-role { font-size: 12px; line-height: 1.5; color: #ffffffc7; }
-    .plantel-profile { display: flex; align-items: center; gap: 6px; margin-top: 14px; color: #5b1133; font-size: 12px; font-weight: 600; }
-    .plantel-card:focus-visible, .plantel-nav:focus-visible, .plantel-viewport:focus-visible { outline: 2px solid #8c1c3f; outline-offset: 4px; }
+    .plantel-profile { display: flex; align-items: center; gap: 6px; margin-top: 14px; color: var(--color-brand-dark); font-size: 12px; font-weight: 600; }
+    .plantel-card:focus-visible, .plantel-nav:focus-visible, .plantel-viewport:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 4px; }
     .plantel-card:focus-visible .plantel-portrait { transform: scale(1.025); box-shadow: 0 10px 24px #35152533; }
     @media (hover: hover) and (pointer: fine) {
         .plantel-card:hover .plantel-portrait { transform: scale(1.025); box-shadow: 0 10px 24px #35152533; }

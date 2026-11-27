@@ -49,15 +49,15 @@ const slideItems = formaciones
 const slides = [...slideItems];
 ---
 
-<section id="formaciones" class="formaciones-carousel-n full-bleed mt-14 overflow-clip bg-[#5b11331a] px-2.5 py-5 font-heading text-base leading-[1.7] text-[#1e1e1e] md:p-[50px] [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-[#8c1c3f]" aria-labelledby="formaciones-n-titulo">
-  <div class="mx-auto flex max-w-[1140px] flex-col gap-5 max-[1024px]:max-w-[1024px]">
+<section id="formaciones" class="formaciones-carousel-n full-bleed mt-14 overflow-clip bg-brand-dark/10 px-2.5 py-5 font-heading text-base leading-[1.7] text-ink-strong md:p-[50px] [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-4 [&_:focus-visible]:outline-brand" aria-labelledby="formaciones-n-titulo">
+  <div class="mx-auto flex max-w-[72rem] flex-col gap-5 max-[1024px]:max-w-[1024px]">
     <header class="p-2.5">
        <p class="m-0 mb-2 text-center text-xs font-semibold uppercase tracking-widest text-accent md:text-left">Formaciones</p>
-      <h2 id="formaciones-n-titulo" class="m-0 mb-5 text-center font-display text-[38px] font-bold uppercase leading-[1.2] tracking-[-1px] text-[#8c1c3f] md:text-left md:text-5xl md:leading-[72px]">Nuestras formaciones</h2>
-      <p class="m-0 mb-[33px] w-full leading-[1.8] md:mb-0 md:w-4/5 md:leading-[1.7]">La facultad ofrece <strong>formaciones en psicología y psicoanálisis online</strong> que integran teoría y clínica para profundizar en el estudio del inconsciente y la comprensión de la subjetividad contemporánea.</p>
+      <h2 id="formaciones-n-titulo" class="m-0 mb-5 text-center font-display text-[2.375rem] font-bold uppercase leading-[1.2] tracking-[-0.0625rem] text-brand md:text-left md:text-5xl md:leading-[4.5rem]">Nuestras formaciones</h2>
+      <p class="m-0 mb-8 w-full leading-[1.8] md:mb-0 md:w-4/5 md:leading-[1.7]">La facultad ofrece <strong>formaciones en psicología y psicoanálisis online</strong> que integran teoría y clínica para profundizar en el estudio del inconsciente y la comprensión de la subjetividad contemporánea.</p>
     </header>
     <formaciones-carousel-n data-course-count={slides.length}   class="relative left-1/2 block w-screen max-w-none -translate-x-1/2 px-0 pt-0">
-      <div class="mx-auto mb-5 flex w-full max-w-[1140px] justify-end gap-2 px-5 max-[1024px]:max-w-[1024px]">
+      <div class="mx-auto mb-5 flex w-full max-w-[72rem] justify-end gap-2 px-5 max-[1024px]:max-w-[1024px]">
         <button data-carousel-prev class="formaciones-n-nav" type="button" aria-label="Formación anterior">
           <IconoChevron class="size-4 rotate-90" /><span>Anterior</span>
         </button>
@@ -86,21 +86,21 @@ const slides = [...slideItems];
                   />
 
                 </a>
-                <h3 class="m-0 font-display text-lg font-bold uppercase leading-[25px] tracking-[-.5px] md:text-xl"><a class="text-[#5b1133] transition-colors duration-1000 hover:text-[#8c1c3f] hover:no-underline focus:text-[#8c1c3f] focus:no-underline motion-reduce:transition-none" href={formacion.slug}>{formacion.titulo}</a></h3>
+                <h3 class="m-0 font-display text-lg font-bold uppercase leading-[25px] tracking-[-.5px] md:text-xl"><a class="text-brand-dark transition-colors duration-1000 hover:text-brand hover:no-underline focus:text-brand focus:no-underline motion-reduce:transition-none" href={formacion.slug}>{formacion.titulo}</a></h3>
               </div>
             </article>
           ))}
         </div>
       </div>
-      <button class="formaciones-n-pause sr-only absolute focus-visible:not-sr-only focus-visible:absolute focus-visible:right-2.5 focus-visible:bottom-0 focus-visible:z-2 focus-visible:bg-[#5b1133] focus-visible:px-3 focus-visible:py-2 focus-visible:[font:inherit] focus-visible:text-white" type="button" aria-pressed="false">Pausar carrusel</button>
+      <button class="formaciones-n-pause sr-only absolute focus-visible:not-sr-only focus-visible:absolute focus-visible:right-2.5 focus-visible:bottom-0 focus-visible:z-2 focus-visible:bg-brand-dark focus-visible:px-3 focus-visible:py-2 focus-visible:[font:inherit] focus-visible:text-white" type="button" aria-pressed="false">Pausar carrusel</button>
     </formaciones-carousel-n>
     <Boton variant="beca" href="https://go.facultadlalangue.com/entrevista-directa">Postulate para una beca</Boton>
   </div>
 </section>
 
 <style>
-  .formaciones-n-nav { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 10px 16px; border: 1px solid #5b11332b; border-radius: 999px; color: #5b1133; background: transparent; font: inherit; font-size: 12px; cursor: pointer; transition: background .2s, color .2s; }
-  .formaciones-n-nav:hover:not(:disabled) { background: #5b1133; color: white; }
+  .formaciones-n-nav { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 10px 16px; border: 1px solid color-mix(in srgb, var(--color-brand-dark) 17%, transparent); border-radius: 999px; color: var(--color-brand-dark); background: transparent; font: inherit; font-size: 12px; cursor: pointer; transition: background .2s, color .2s; }
+  .formaciones-n-nav:hover:not(:disabled) { background: var(--color-brand-dark); color: white; }
   .formaciones-n-nav:disabled { opacity: .3; cursor: default; }
   @media (prefers-reduced-motion: reduce) {
     .formaciones-n-nav { transition: none; }

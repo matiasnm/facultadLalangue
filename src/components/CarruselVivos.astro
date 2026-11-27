@@ -90,7 +90,7 @@ const copias = [0, 1, 2] as const;
 									</span>
 								</div>
 								<div class="p-4">
-									<p class="line-clamp-2 text-[0.9375rem] font-medium leading-snug text-ink-strong">
+									<p class="line-clamp-2 text-content font-medium leading-snug text-ink-strong">
 										{v.title}
 									</p>
 									<p class="mt-1.5 text-xs uppercase tracking-wide text-muted">
@@ -108,15 +108,15 @@ const copias = [0, 1, 2] as const;
 
 	<!-- Puntitos: uno por video; indica el activo y permite saltar a él. -->
 	<div class="contenedor mt-5 flex justify-center">
-		<div class="flex items-center gap-2" role="tablist" aria-label="Elegir video">
+		<div class="flex items-center gap-2" aria-label="Elegir video">
 			{
 				videos.map((v, i) => (
 					<button
 						type="button"
 						data-dot
 						data-index={i}
-						role="tab"
 						aria-label={`Ir al video ${i + 1}: ${v.title}`}
+						aria-current={i === 0 ? 'true' : undefined}
 						class="size-2.5 rounded-full bg-divider transition-colors hover:bg-accent"
 					/>
 				))
@@ -177,7 +177,8 @@ const copias = [0, 1, 2] as const;
 					const on = i === activo;
 					d.classList.toggle('bg-brand', on);
 					d.classList.toggle('bg-divider', !on);
-					d.setAttribute('aria-selected', String(on));
+					if (on) d.setAttribute('aria-current', 'true');
+					else d.removeAttribute('aria-current');
 				});
 			};
 

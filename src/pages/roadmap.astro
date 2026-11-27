@@ -13,7 +13,7 @@ import { facultadSecciones } from '../data/facultad';
 import { plantelSecciones } from '../data/plantel';
 import { paletas, defaultTokens } from '../data/paletas';
 import { base, link } from '../lib/link';
-const lastUpdated = '2026-11-20';
+const lastUpdated = '2026-11-26';
 
 // Ejemplo de la tarjeta "dirigido-a" con texto placeholder (a reemplazar).
 const dirigidoAEjemplo = dirigidoA(
@@ -857,11 +857,11 @@ const samples: Record<string, string> = {
 	form:
 		'<label for="sg-email">Correo</label><input id="sg-email" type="email" placeholder="nombre@ejemplo.com" /><label for="sg-select">Interés</label><select id="sg-select"><option>Psicoanálisis</option><option>Psicoterapia</option></select><textarea rows="2" placeholder="Mensaje…"></textarea>',
 	menu:
-		'<ul class="flex w-full items-center gap-[30px] whitespace-nowrap font-display text-[15px] font-normal uppercase tracking-wide"><li class="text-night hover:text-accent">Formaciones</li><li class="text-night hover:text-accent">Mediateca</li><li class="text-night hover:text-accent">Agenda</li><li class="ml-auto text-night hover:text-accent">Campus</li></ul>',
+		'<ul class="flex w-full items-center gap-[30px] whitespace-nowrap font-display text-menu font-normal uppercase tracking-wide"><li class="text-night hover:text-accent">Formaciones</li><li class="text-night hover:text-accent">Mediateca</li><li class="text-night hover:text-accent">Agenda</li><li class="ml-auto text-night hover:text-accent">Campus</li></ul>',
 	menulink:
-		'<a href="#" class="inline-block py-2 font-display text-[15px] font-normal uppercase tracking-wide text-night transition-colors hover:text-accent">Agenda</a>',
+		'<a href="#" class="inline-block py-2 font-display text-menu font-normal uppercase tracking-wide text-night transition-colors hover:text-accent">Agenda</a>',
 	chevron:
-		'<span class="inline-flex items-center gap-1 font-display text-[15px] font-normal uppercase tracking-wide text-night"><span>Formaciones</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="size-[13.125px]" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>',
+		'<span class="inline-flex items-center gap-1 font-display text-menu font-normal uppercase tracking-wide text-night"><span>Formaciones</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="size-[13.125px]" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>',
 	submenu:
 		'<a href="#" class="inline-block px-4 py-2 font-display text-base font-normal uppercase tracking-wide text-night transition-colors hover:bg-brand/5 hover:text-accent">Dip. Psicoterapia</a>',
 	burger:
@@ -929,9 +929,9 @@ const samples: Record<string, string> = {
 				<p class="col-span-full text-xs font-semibold uppercase tracking-widest text-muted">
 					Marca y acentos
 				</p>
-				{/* brand, accent, indigo, night */}
+				{/* brand, brand-dark, accent, indigo, night */}
 				{
-					['brand', 'accent', 'indigo', 'night'].map((t) => (
+					['brand', 'brand-dark', 'accent', 'indigo', 'night'].map((t) => (
 						<div class="flex items-center gap-3 rounded-lg border border-divider bg-white p-3">
 							<input
 								type="color"
@@ -939,7 +939,7 @@ const samples: Record<string, string> = {
 								class="h-9 w-9 cursor-pointer rounded border border-divider bg-white p-0"
 							/>
 							<div class="min-w-0">
-								<p class="text-xs font-semibold text-ink-strong">{t === 'brand' ? 'Marca' : t === 'accent' ? 'Acento' : t === 'indigo' ? 'Índigo' : t === 'night' ? 'Noche' : t}</p>
+								<p class="text-xs font-semibold text-ink-strong">{t === 'brand' ? 'Marca' : t === 'brand-dark' ? 'Marca profunda' : t === 'accent' ? 'Acento' : t === 'indigo' ? 'Índigo' : t === 'night' ? 'Noche' : t}</p>
 								<p class="truncate font-mono text-[0.6875rem] text-muted">--color-{t}</p>
 							</div>
 						</div>
@@ -1687,7 +1687,7 @@ const samples: Record<string, string> = {
 					globalStyles.map((s) => (
 						<article class="rounded-lg card p-5">
 							<div class="mb-1 flex items-baseline gap-2">
-								<code class="text-[0.9375rem] font-bold text-brand">{s.tag}</code>
+								<code class="text-content font-bold text-brand">{s.tag}</code>
 								<span class="text-xs text-ink/60">{s.desc}</span>
 							</div>
 							<div class="grid grid-cols-[9rem_1fr] gap-x-4 gap-y-0.5 text-sm">
@@ -1732,7 +1732,7 @@ const samples: Record<string, string> = {
 					designCriteria.map((s) => (
 						<article class="rounded-lg card p-5">
 							<div class="mb-1 flex items-baseline gap-2">
-								<code class="text-[0.9375rem] font-bold text-brand">{s.tag}</code>
+								<code class="text-content font-bold text-brand">{s.tag}</code>
 								<span class="text-xs text-ink/60">{s.desc}</span>
 							</div>
 							<div class="grid grid-cols-[9rem_1fr] gap-x-4 gap-y-0.5 text-sm">
@@ -1773,7 +1773,7 @@ const samples: Record<string, string> = {
 					menuStyles.map((s) => (
 						<article class="rounded-lg card p-5">
 							<div class="mb-1 flex items-baseline gap-2">
-								<code class="text-[0.9375rem] font-bold text-brand">{s.tag}</code>
+								<code class="text-content font-bold text-brand">{s.tag}</code>
 								<span class="text-xs text-ink/60">{s.desc}</span>
 							</div>
 							<div class="grid grid-cols-[9rem_1fr] gap-x-4 gap-y-0.5 text-sm">
@@ -2430,7 +2430,7 @@ const samples: Record<string, string> = {
 					<code class="text-brand">ml-auto</code>).
 				</p>
 				<div class="mt-6 max-w-md rounded-lg border border-divider/40 bg-surface p-5">
-					<ul class="flex w-full items-center gap-[30px] whitespace-nowrap font-display text-[15px] font-normal uppercase tracking-wide">
+					<ul class="flex w-full items-center gap-[30px] whitespace-nowrap font-display text-menu font-normal uppercase tracking-wide">
 						<li class="text-night hover:text-accent">Formaciones</li>
 						<li class="text-night hover:text-accent">Mediateca</li>
 						<li class="text-night hover:text-accent">Agenda</li>

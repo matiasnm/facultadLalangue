@@ -3,7 +3,7 @@
  * LegalPage — contenedor para páginas legales (aviso legal, privacidad,
  * términos). Encabezado + breadcrumb "volver al inicio" + contenido como
  * slot. El contenido se renderiza con la tipografía del propio contenedor
- * (div con text-[0.9375rem] leading-relaxed), sin clases adicionales.
+ * (div con text-content leading-relaxed), sin clases adicionales.
  */
 import VolverInicio from './VolverInicio.astro';
 
@@ -28,7 +28,7 @@ const { title, eyebrow = 'Legal', updated } = Astro.props;
 		)}
 	</header>
 
-	<div class="mt-10 space-y-10 text-[0.9375rem] leading-relaxed text-ink/90">
+	<div class="mt-10 space-y-10 text-content leading-relaxed text-ink/90">
 		<slot />
 	</div>
 </main>

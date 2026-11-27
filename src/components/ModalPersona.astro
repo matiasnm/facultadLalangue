@@ -47,13 +47,13 @@ const redes = [
     .persona-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; gap: 40px; padding: 64px clamp(24px, 6vw, 80px) 56px; }
     .persona-header { display: grid; min-width: 0; gap: 24px; }
     .persona-identity { text-align: center; }
-    .persona-avatar { display: grid; place-items: center; width: min(100%, 200px); aspect-ratio: 1; margin: 0 auto 24px; overflow: hidden; border-radius: 50%; background: #5b11331a; color: #5b1133; font-size: 48px; font-weight: 600; }
+    .persona-avatar { display: grid; place-items: center; width: min(100%, 200px); aspect-ratio: 1; margin: 0 auto 24px; overflow: hidden; border-radius: 50%; background: color-mix(in srgb, var(--color-brand-dark) 10%, transparent); color: var(--color-brand-dark); font-size: 48px; font-weight: 600; }
     .persona-avatar :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
     .persona-name { margin: 0; font-family: var(--font-display, Georgia, serif); font-size: clamp(28px, 4vw, 44px); line-height: 1.15; font-weight: 500; overflow-wrap: anywhere; }
     .persona-role { margin: 12px 0 0; font-size: 14px; line-height: 1.6; color: #62565c; }
     .persona-socials { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
     .persona-socials[hidden], .persona-socials a[hidden] { display: none; }
-    .persona-socials a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #171717; transition: transform .2s; }
+    .persona-socials a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-background); color: #171717; transition: transform .2s; }
     .persona-socials a:hover { transform: translateY(-2px); }
     .persona-socials img { display: block; width: 28px; height: 28px; }
     .persona-biography { min-width: 0; border-left: 1px solid #26232626; padding-left: 40px; overflow-wrap: anywhere; font-size: 16px; line-height: 1.85; }
@@ -63,11 +63,11 @@ const redes = [
     .persona-biography :global(ol) { list-style: decimal; }
     .persona-biography :global(li) { margin-block: 6px; }
     .persona-biography :global(h1), .persona-biography :global(h2), .persona-biography :global(h3), .persona-biography :global(h4), .persona-biography :global(h5), .persona-biography :global(h6) { margin: 28px 0 12px; line-height: 1.3; font-weight: 600; }
-    .persona-biography :global(a) { color: #8c1c3f; text-decoration: underline; }
-    .persona-biography :global(blockquote) { margin: 20px 0; padding-left: 20px; border-left: 3px solid #8c1c3f; }
+    .persona-biography :global(a) { color: var(--color-brand); text-decoration: underline; }
+    .persona-biography :global(blockquote) { margin: 20px 0; padding-left: 20px; border-left: 3px solid var(--color-brand); }
     .persona-biography :global(img) { max-width: 100%; height: auto; }
     .persona-biography :global(:last-child) { margin-bottom: 0; }
-    .persona-dialog :is(a, button):focus-visible { outline: 2px solid #8c1c3f; outline-offset: 4px; }
+    .persona-dialog :is(a, button):focus-visible { outline: 2px solid var(--color-brand); outline-offset: 4px; }
     @media (max-width: 700px) {
         .persona-dialog { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; }
         .persona-content { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 76px 20px 32px; }
