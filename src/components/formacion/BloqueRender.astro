@@ -1,13 +1,4 @@
 ---
-/**
- * BloqueRender — diseño de cada tipo de bloque.
- *
- * Este es EL ÚNICO lugar donde se define el estilo de los bloques que usan las
- * páginas de formación. Si mañana cambia el diseño de una tarjeta de beneficio,
- * un chip, una cita o un CTA, se cambia acá y todas las páginas se actualizan.
- * Las páginas no llevan diseño propio: solo declaran datos (componentes.ts +
- * formaciones.ts) y los renderizan a través de este componente.
- */
 import BloqueAdmision from './BloqueAdmision.astro';
 import BloqueArticula from './BloqueArticula.astro';
 import BloqueBeneficio from './BloqueBeneficio.astro';
@@ -86,352 +77,51 @@ const iconosFacultad: Record<IconoFacultad, string> = {
 	insercion: `<rect x="3" y="7.5" width="18" height="11" rx="2"/><path d="M9 7.5v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M12 12.5v3M9.6 14h.01M14.4 14h.01"/>`,
 	clinica: `<path d="M6 3v6.5a6 6 0 0 0 12 0V3"/><path d="M12 15.5v1.5"/><circle cx="12" cy="19" r="2.5"/>`,
 };
+
+const componentes: Record<Bloque['tipo'], any> = {
+	titulo: BloqueTitulo,
+	texto: BloqueTexto,
+	lista: BloqueLista,
+	chips: BloqueChips,
+	contadores: BloqueContadores,
+	beneficio: BloqueBeneficio,
+	beneficios: BloqueBeneficios,
+	'total-beneficios': BloqueTotalBeneficios,
+	cita: BloqueCita,
+	stats: BloqueStats,
+	faq: BloqueFaq,
+	cta: BloqueCta,
+	enlace: BloqueEnlace,
+	persona: BloquePersona,
+	equipo: BloqueEquipo,
+	tarjetas: BloqueTarjetas,
+	columnas: BloqueColumnas,
+	'dirigido-a': BloqueDirigidoA,
+	'carrusel-logos': BloqueCarruselLogos,
+	carrusel: BloqueCarrusel,
+	articula: BloqueArticula,
+	facultad: BloqueFacultad,
+	metodologia: BloqueMetodologia,
+	profesores: BloqueProfesores,
+	modulos: BloqueModulos,
+	certificacion: BloqueCertificacion,
+	admision: BloqueAdmision,
+	planes: BloquePlanes,
+	'clase-abierta': BloqueClaseAbierta,
+};
+
+const Componente = componentes[b.tipo];
+const iconos = b.tipo === 'facultad' ? iconosFacultad : iconosMetodologia;
 ---
 
-{/* Título — h2/h3/h4 con kicker opcional (p. ej. "Incluido en tu formación") */}
-{b.tipo === 'titulo' && (
-	<BloqueTitulo texto={b.texto} nivel={b.nivel} kicker={b.kicker} id={b.id} />
-)}
-
-{/* Texto — uno o varios párrafos */}
-{b.tipo === 'texto' && <BloqueTexto parrafos={b.parrafos} />}
-
-{/* Lista — numerada, con bullets o con el check en círculo del sitio.
-     conIconos solo aplica a las no numeradas (los ítems de "prácticas
-     supervisadas" llevan el mismo check que dirigido-a y admisión). */}
-{b.tipo === 'lista' && (
-	<BloqueLista items={b.items} ordenada={b.ordenada} conIconos={b.conIconos} checkIcon={checkIcon} />
-)}
-
-{/* Chips — insignias, sellos o lemas */}
-{b.tipo === 'chips' && <BloqueChips items={b.items} variante={b.variante} />}
-
-{/* Contadores — tarjetas animadas: suben de 0 al valor real al visualizarse */}
-{b.tipo === 'contadores' && <BloqueContadores items={b.items} />}
-
-{/* Beneficio — tarjeta de valor con precio */}
-{b.tipo === 'beneficio' && (
-	<BloqueBeneficio
-		titulo={b.titulo}
-		subtitulo={b.subtitulo}
-		descripcion={b.descripcion}
-		precio={b.precio}
-	/>
-)}
-
-{/* Beneficios — grid "Beneficios exclusivos alumnos" con hover iluminado.
-     Misma mecánica que la landing del Máster: una grilla sin bordes externos
-     (las líneas entre celdas son el gap de 1px que deja ver el fondo del
-     contenedor) donde cada tarjeta se "ilumina" en hover: fondo más claro y
-     una línea brand que se expande desde la izquierda en su borde inferior.
-     - `auto-rows-fr`: todas las tarjetas tienen la misma altura, sin importar
-       el largo del texto.
-     - El precio se fija abajo a la derecha (flex-col + flex-1 + text-right),
-       a la misma distancia del borde (padding p-6) en todas.
-     - Títulos enumerados 1., 2., 3., … según su posición en el grid (igual
-       que el original).
-     - Sin border radius. */}
-{b.tipo === 'beneficios' && <BloqueBeneficios items={b.items} columnas={b.columnas} />}
-
-{/* Total de beneficios — tarjeta destacada con contador animado (€1.363,
-     igual que el original: contador con prefijo €, miles con punto). */}
-{b.tipo === 'total-beneficios' && (
-	<BloqueTotalBeneficios
-		titulo={b.titulo}
-		valor={b.valor}
-		nota={b.nota}
-		cierre={b.cierre}
-		secciones={secciones}
-	/>
-)}
-
-{/* Cita — blockquote con autor */}
-{b.tipo === 'cita' && <BloqueCita lineas={b.lineas} autor={b.autor} />}
-
-{/* Estadísticas de inserción — sección full-bleed con mapa mundial de fondo.
-     El ancho es del 100vw rompiendo el contenedor del contenido (utilidad
-     full-bleed). Fondo muted (bg-muted) con el
-     world_map a 40% de opacidad para dar menos contraste que el antiguo
-     bg-night. */}
-{b.tipo === 'stats' && (
-	<BloqueStats
-		titulo={b.titulo}
-		id={b.id}
-		filas={b.filas}
-		frases={b.frases}
-		referencia={b.referencia}
-		secciones={secciones}
-	/>
-)}
-
-{/* FAQ — acordeón sin JavaScript (<details>) */}
-{b.tipo === 'faq' && (
-	<BloqueFaq pregunta={b.pregunta} respuesta={b.respuesta} lista={b.lista} cierre={b.cierre} />
-)}
-
-{/* CTA — banda full-bleed de marca (ancho de pantalla completo, sin esquinas
-     redondeadas) que cierra la página; cada formación termina con este bloque y
-     el footer va pegado debajo, sin separaciones. Estructura mínima: la section
-     full-bleed tiene UN contenedor central con el padding para el texto. */}
-{b.tipo === 'cta' && (
-	<BloqueCta titulo={b.titulo} subtitulo={b.subtitulo} acciones={b.acciones} secciones={secciones} />
-)}
-
-{/* Enlace — link destacado del cuerpo (programa, checkout, entrevista…).
-     Con boton: true se renderiza como botón sólido (brand), estilo CTA. */}
-{b.tipo === 'enlace' && (
-	<BloqueEnlace etiqueta={b.etiqueta} href={b.href} boton={b.boton} />
-)}
-
-{/* Persona — perfil de docente/comité con foto (o avatar), título y bio.
-     Con foto: retrato vertical grande (~450px) a la izquierda, texto a la derecha. */}
-{b.tipo === 'persona' && (
-	<BloquePersona
-		nombre={b.nombre}
-		titulo={b.titulo}
-		bio={b.bio}
-		foto={b.foto}
-		boton={b.boton}
-	/>
-)}
-
-{/* Equipo — grid de personas (decana, directores, comité, plantel).
-     Con `modal` las cards son botones que abren el popup de perfil. */}
-{b.tipo === 'equipo' && (
-	<BloqueEquipo
-		personas={b.personas}
-		columnas={b.columnas}
-		modal={b.modal}
-		fotoGrande={b.fotoGrande}
-	/>
-)}
-
-{/* Tarjetas — cards con imagen de fondo opcional, título (opcional), descripción
-     y link.
-     columnas: 2 → dos cards de texto (max-w-5xl), 3 (default) → grilla de formación.
-     `imagen` → modalidad «fondo coloreado» (idéntica a las cards de la landing
-     del Máster): la card va sobre vino sólido (`bg-brand`) con la foto encima
-     multiplicada (`mix-blend-multiply`, opacity ~0.4) y el texto en claro;
-     el contenedor padre no aporta fondo. Sin `imagen`: la card clásica de
-     texto sobre surface con la imagen como banda superior.
-     El título crece (flex-1) cuando no hay descripción: empuja el "Conocé más"
-     siempre al fondo de la card. Con descripción, esa ya cumple el flex-1. */}
-{b.tipo === 'tarjetas' && <BloqueTarjetas items={b.items} columnas={b.columnas} />}
-
-{/* Columnas — dos columnas 2/3 + 1/3 (o 1/3 + 2/3) que anidan bloques.
-     `fondoPrimera` tiñe el panel de la primera columna (contraste opcional;
-     "Salida laboral" ya no lo usa). Los bloques anidados pierden el margen
-     superior cuando abren cada columna ([&>*:first-child]:mt-0) para alinear
-     ambas columnas arriba. */}
-{b.tipo === 'columnas' && (
-	<BloqueColumnas
-		primera={b.primera}
-		segunda={b.segunda}
-		split={b.split}
-		fondoPrimera={b.fondoPrimera}
-		layout={layout}
-	/>
-)}
-{/* Dirigido-a — dos tarjetas claras sobre la banda vino SÓLIDA de su sección
-     (SeccionFormacion aplica bg-brand-dark). Estructura plana: <article> por
-     columna (nada de <section> dentro de <section>), mismos radios simples
-     (rounded-2xl). Distribución 2/3 – 1/3 (la izquierda trae más texto) con
-     el contenido repartido EN VERTICAL (justify-between) para que no queden
-     áreas blancas en la tarjeta más corta; las tarjetas van acotadas en un
-     contenedor max-w-5xl para ganar margen lateral respecto de la banda. */}
-{b.tipo === 'dirigido-a' && (
-	<BloqueDirigidoA
-		positivos={b.positivos}
-		negativos={b.negativos}
-		pie={b.pie}
-		checkIcon={checkIcon}
-		crossIcon={crossIcon}
-	/>
-)}
-
-{/* Carrusel de logos — marquee CSS infinito (misma idea que el image-carousel
-     de Elementor en la landing). La lista se duplica y el track se desplaza
-     con una animación lineal continua; se pausa al hover y se desactiva si el
-     usuario prefiere menos movimiento. Cada logo con `href` es un enlace
-     externo (pestaña nueva) sin estilos propios. El diseño vive en
-     LogoCarrusel.astro (también usado por los logos de la sección
-     `profesores`). */}
-{b.tipo === 'carrusel-logos' && <BloqueCarruselLogos logos={b.logos} />}
-{/* Carrusel — slider horizontal con flechas y automovimiento. Reutiliza el
-     script del slider de `profesores` (mismos data-*). Variante 'personas':
-     retratos (aspect 4/5) con nombre + rol; con `modal` cada tarjeta abre el
-     popup de perfil (ModalPersona). Variante 'tarjetas': tarjetas de texto con
-     "Conocé más →". */}
-{b.tipo === 'carrusel' && (
-	<BloqueCarrusel
-		variante={b.variante}
-		titulo={b.titulo}
-		kicker={b.kicker}
-		intro={b.intro}
-		items={b.items}
-		modal={b.modal}
-		id={b.id}
-		secciones={secciones}
-	/>
-)}
-{/* Articula — sección "… articula:" con los ejes de la formación. Copia
-     simplificada del bloque de articulación del landing original, adaptada
-     a los estilos y la paleta del sitio: fondo full-bleed en gradiente claro
-     (blanco → superficie), título h2 global alineado a la izquierda, columna izquierda con
-     el lema institucional (frase arriba y palabra clave abajo, grande, en
-     Roboto Serif vino, con un separador vino debajo; todo alineado a la
-     izquierda) y columna derecha con los N ejes numerados que cubre la
-     altura del contenedor (justify-between). En mobile una sola columna con
-     los ejes primero (igual que el original invertía el orden). La palabra
-     clave usa un tamaño propio de escala (1.75rem), siempre por debajo del
-     h1 y a tono con el h2 de la sección. */}
-{b.tipo === 'articula' && (
-	<BloqueArticula titulo={b.titulo} lema={b.lema} puntos={b.puntos} secciones={secciones} />
-)}
-
-{/* Facultad — bloque institucional compacto, copia más chica de las secciones
-     94c731f (2 columnas: logo + eslogan "Primera y única facultad…" a la
-     izquierda, párrafos de la formación a la derecha) y 61e4cdb (6 pilares con
-     iconos minimalistas de trazo fino) de la landing. La imagen central del
-     original no se usa. El eslogan lleva `**negrita**` = acento en vino. */}
-{b.tipo === 'facultad' && (
-	<BloqueFacultad
-		logo={b.logo}
-		eslogan={b.eslogan}
-		parrafos={b.parrafos}
-		pilares={b.pilares}
-		iconos={iconosFacultad}
-		secciones={secciones}
-	/>
-)}
-
-{/* Metodología — bloque de modalidad de cursada, misma estructura que
-     "articula…" pero con un video en la columna derecha (placeholder por
-     ahora: caja 16:9 con play). Izquierda: sellos de metodología (frase +
-     palabra clave abajo en Roboto Serif vino, alineado a la izquierda, con
-     separador vino). Debajo: grilla gris de bullets de modalidad (2
-     columnas) con iconos minimalistas del mismo tipo que Facultad. */}
-{b.tipo === 'metodologia' && (
-	<BloqueMetodologia
-		titulo={b.titulo}
-		lema={b.lema}
-		puntos={b.puntos}
-		iconos={iconosMetodologia}
-		secciones={secciones}
-	/>
-)}
-{/* Profesores — sección de docentes de cada formación. Copia de la landing del
-     Máster (#profesores): carrusel de logos de las universidades de procedencia
-     (marquee, default compartido), slider de fotos de profesores con flechas y
-     autoplay (sin puntitos) que cierra con la tarjeta CTA "otros referentes"
-     (replica otrosRef.webp del original) enlazando al plantel académico, y el
-     cierre "También los leíste en" (medios, marquee). El slider pausa al hover
-     y al foco (script al final del archivo) y respeta prefers-reduced-motion. */}
-{b.tipo === 'profesores' && (
-	<BloqueProfesores
-		titulo={b.titulo}
-		intro={b.intro}
-		universidades={b.universidades}
-		profesores={b.profesores}
-		medios={b.medios}
-		masReferentesHref={b.masReferentesHref}
-		secciones={secciones}
-	/>
-)}
-
-{/* Módulos de Clases — sección full-bleed (utilidad full-bleed),
-     copia de la landing del Máster: fondo claro de ancho total, título centrado,
-     intro y un carrusel A ANCHO COMPLETO (el track ocupa todo el viewport, no
-     queda encerrado en el contenedor del texto). Las cards se deslizan SOLAS
-     como un MARQUEE CSS continuo — exactamente igual que el carrusel de logos
-     (LogoCarrusel): lista duplicada, animación linear infinita, pausa al
-     hover/foco y respeta prefers-reduced-motion. Así también las formaciones
-     con pocos módulos se ven mover. Estructura mínima: el texto (título,
-     intro, botón opcional) lleva el padding en su contenedor; el carrusel va
-     aparte, a ancho total. Cada card es una <figure> (imagen 16:9 + título
-     con su propio margen). */}
-{b.tipo === 'modulos' && (
-	<BloqueModulos
-		titulo={b.titulo}
-		modulos={b.modulos}
-		intro={b.intro}
-		enlace={b.enlace}
-		secciones={secciones}
-	/>
-)}
-
-{/* Certificación — sección full-bleed (utilidad full-bleed) con
-     fondo claro, copia de la sección #certificacion de la landing del Máster:
-     texto a la izquierda (título, párrafo institucional, puntos con check y
-     botón opcional) y el diploma de muestra a la derecha (figura). Estructura
-     mínima: la section tiene UN solo contenedor central con el padding; dentro
-     un grid de 2 columnas. Los márgenes viven donde está el texto. */}
-{b.tipo === 'certificacion' && (
-	<BloqueCertificacion
-		titulo={b.titulo}
-		intro={b.intro}
-		puntos={b.puntos}
-		foto={b.foto}
-		enlace={b.enlace}
-		nota={b.nota}
-		notaDiploma={b.notaDiploma}
-		checkIcon={checkIcon}
-		secciones={secciones}
-	/>
-)}
-
-{/* Admisión — sección full-bleed (utilidad full-bleed) con fondo:
-     imagen + tinte vino en una sola capa (gradiente + url). Margen global en la
-     section; dentro solo 1 grid de 2 columnas. Ambos títulos son h2
-     (tipografía base respetada) y quedan a la misma altura. Columna izquierda
-     con flex para que los puntos cubran el alto disponible; la derecha es el
-     card: cabecera roja con título, cuerpo blanco centrado con precio en rojo
-     y botón invertido. */}
-{b.tipo === 'admision' && (
-	<BloqueAdmision
-		fondo={b.fondo}
-		izqTitulo={b.izqTitulo}
-		izqTexto={b.izqTexto}
-		izqBullets={b.izqBullets}
-		derTitulo={b.derTitulo}
-		derContenido={b.derContenido}
-		secciones={secciones}
-	/>
-)}
-
-{/* Planes de financiación — banda full-bleed de tarjetas de precio con fondo
-     coloreado (gradiente vino + imagen, una sola capa como admisión). Mínimos
-     anidados: section → contenedor → h2 + ul de tarjetas. Tarjeta blanca:
-     título en Roboto Condensed, precio anterior tachado, precio grande y
-     período (Roboto Serif), features separadas por líneas y botón "Inscribirme"
-     al checkout del campus. id (p. ej. "precios") es el ancla del CTA. */}
-{b.tipo === 'planes' && (
-	<BloquePlanes
-		titulo={b.titulo}
-		fondo={b.fondo}
-		planes={b.planes}
-		id={b.id}
-		secciones={secciones}
-	/>
-)}
-
-{/* Clase abierta — anuncio "Vive la experiencia: Clase abierta sin costo"
-     (réplica del bloque e-con-full de la landing de Infanto-Juvenil): dos
-     columnas (grid md:grid-cols-2). Izquierda: h2 con la frase de marca en
-     vino y el título debajo, más la descripción con formato enriquecido.
-     Derecha: thumbnail del video en vivo de YouTube (enlace externo en
-     pestaña nueva, hover grow) y debajo el botón "ver clase" con el ícono de
-     play. No es full-bleed: vive dentro del contenedor de la página. */}
-{b.tipo === 'clase-abierta' && (
-	<BloqueClaseAbierta
-		kicker={b.kicker}
-		titulo={b.titulo}
-		descripcion={b.descripcion}
-		video={b.video}
-		etiqueta={b.etiqueta}
-		secciones={secciones}
-	/>
-)}
+<Componente
+	{...b}
+	secciones={secciones}
+	layout={layout}
+	checkIcon={checkIcon}
+	crossIcon={crossIcon}
+	iconos={iconos}
+/>
 
 {/* Slider de PROFESORES: autoplay sin puntitos. Soporta varios sliders por
      página; cada uno avanza de a una tarjeta y vuelve al inicio al llegar al
@@ -486,4 +176,3 @@ const iconosFacultad: Record<IconoFacultad, string> = {
 
 	document.querySelectorAll('[data-profesores-slider]').forEach(initSlider);
 </script>
-
