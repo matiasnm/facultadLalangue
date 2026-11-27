@@ -12,7 +12,6 @@ import Rico from './Rico.astro';
 import Avatar from '../Avatar.astro';
 import Boton from '../Boton.astro';
 import LogoCarrusel from './LogoCarrusel.astro';
-import Lema from './Lema.astro';
 import BloqueArticula from './BloqueArticula.astro';
 import BloqueBeneficio from './BloqueBeneficio.astro';
 import BloqueBeneficios from './BloqueBeneficios.astro';
@@ -23,11 +22,15 @@ import BloqueCita from './BloqueCita.astro';
 import BloqueClaseAbierta from './BloqueClaseAbierta.astro';
 import BloqueContadores from './BloqueContadores.astro';
 import BloqueCta from './BloqueCta.astro';
+import BloqueDirigidoA from './BloqueDirigidoA.astro';
 import BloqueEnlace from './BloqueEnlace.astro';
 import BloqueEquipo from './BloqueEquipo.astro';
+import BloqueFacultad from './BloqueFacultad.astro';
 import BloqueFaq from './BloqueFaq.astro';
 import BloqueLista from './BloqueLista.astro';
+import BloqueMetodologia from './BloqueMetodologia.astro';
 import BloquePersona from './BloquePersona.astro';
+import BloqueStats from './BloqueStats.astro';
 import BloqueTexto from './BloqueTexto.astro';
 import BloqueTitulo from './BloqueTitulo.astro';
 import BloqueTotalBeneficios from './BloqueTotalBeneficios.astro';
@@ -153,47 +156,14 @@ const iconosFacultad: Record<IconoFacultad, string> = {
      world_map a 40% de opacidad para dar menos contraste que el antiguo
      bg-night. */}
 {b.tipo === 'stats' && (
-	<section
+	<BloqueStats
+		titulo={b.titulo}
 		id={b.id}
-		class={`relative scroll-mt-24 bg-muted py-16 sm:py-20${secciones ? '' : ' full-bleed mt-8'}`}
-		aria-label="Inserción laboral"
-	>
-
-		{/* Mapa mundial de fondo (opacidad 40%). */}
-		<div
-			class="pointer-events-none absolute inset-0 opacity-40"
-			style={`background-image:url('${link('/fondos/world_map.webp')}'); background-size:cover; background-position:center;`}
-			aria-hidden="true"
-		></div>
-		<div class="contenedor relative">
-			{/* Título: en el layout 'secciones' vive dentro de la banda (h2 blanco). */}
-			{secciones && b.titulo && <h2 class="mb-8 text-white">{b.titulo}</h2>}
-			<div class="grid gap-12 md:grid-cols-2 md:gap-16">
-				{/* Barras por región */}
-				<ul class="list-none space-y-6 p-0">
-					{b.filas.map((f) => (
-						<li>
-							<div class="flex items-baseline justify-between gap-3">
-								<span class="text-sm font-medium text-white/85">{f.region}</span>
-								<span class="font-display font-semibold text-white">{f.pct}</span>
-							</div>
-							<div class="mt-2 h-2 overflow-hidden rounded-full bg-white/15">
-								<div class="h-full rounded-full bg-white" style={`width:${f.pct}`}></div>
-							</div>
-						</li>
-					))}
-				</ul>
-				{/* Frases de inserción */}
-				<div class="space-y-5">
-					{b.frases.map((fr) => (
-						<p class="text-lg font-medium leading-snug text-white">{fr}</p>
-					))}
-				</div>
-			</div>
-			{/* Referencia de las fuentes */}
-			<Rico texto={b.referencia} class="mt-12 text-xs leading-relaxed text-white/60" />
-		</div>
-	</section>
+		filas={b.filas}
+		frases={b.frases}
+		referencia={b.referencia}
+		secciones={secciones}
+	/>
 )}
 
 {/* FAQ — acordeón sin JavaScript (<details>) */}
@@ -365,46 +335,13 @@ const iconosFacultad: Record<IconoFacultad, string> = {
      áreas blancas en la tarjeta más corta; las tarjetas van acotadas en un
      contenedor max-w-5xl para ganar margen lateral respecto de la banda. */}
 {b.tipo === 'dirigido-a' && (
-	<div>
-		<div class="mx-auto grid max-w-5xl gap-5 md:grid-cols-3 md:gap-8 lg:gap-10">
-			<article class="flex flex-col rounded-2xl card p-6 md:col-span-2 md:p-8">
-				<h3 class="font-subheading text-2xl font-semibold text-ink-strong">{b.positivos.titulo}</h3>
-				<div class="mt-3 h-px w-12 bg-brand" aria-hidden="true"></div>
-				<ul class="mt-5 flex flex-1 list-none flex-col justify-between gap-4 p-0">
-					{b.positivos.items.map((it) => (
-						<li class="flex items-start gap-3">
-							<span set:html={checkIcon} />
-							<span class="text-base leading-relaxed text-ink/85">{it}</span>
-						</li>
-					))}
-				</ul>
-			</article>
-			<article class="flex flex-col rounded-2xl card p-6 md:p-8">
-				<h3 class="font-subheading text-2xl font-semibold text-ink-strong">{b.negativos.titulo}</h3>
-				<div class="mt-3 h-px w-12 bg-accent" aria-hidden="true"></div>
-				<ul class="mt-5 flex flex-1 list-none flex-col justify-between gap-4 p-0">
-					{b.negativos.items.map((it) => (
-						<li class="flex items-start gap-3">
-							<span set:html={crossIcon} />
-							<span class="text-base leading-relaxed text-ink/85">{it}</span>
-						</li>
-					))}
-				</ul>
-			</article>
-		</div>
-		{/* Cierre centrado sobre la banda vino (texto blanco + botón acento) */}
-		<div class="mx-auto mt-10 max-w-5xl text-center">
-			<Rico texto={b.pie.texto} class="text-lg font-semibold text-white" />
-			<Boton
-				variant="acento-claro"
-				clase="mt-6"
-				href={link(b.pie.boton.href)}
-				{...(/^https?:\/\//.test(b.pie.boton.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-			>
-				{b.pie.boton.etiqueta}
-			</Boton>
-		</div>
-	</div>
+	<BloqueDirigidoA
+		positivos={b.positivos}
+		negativos={b.negativos}
+		pie={b.pie}
+		checkIcon={checkIcon}
+		crossIcon={crossIcon}
+	/>
 )}
 
 {/* Carrusel de logos — marquee CSS infinito (misma idea que el image-carousel
@@ -592,55 +529,14 @@ const iconosFacultad: Record<IconoFacultad, string> = {
      iconos minimalistas de trazo fino) de la landing. La imagen central del
      original no se usa. El eslogan lleva `**negrita**` = acento en vino. */}
 {b.tipo === 'facultad' && (
-	<div class={`rounded-3xl bg-surface p-18 sm:p-24${secciones ? '' : ' mt-14'}`}>
-		<h2 class={secciones ? 'hidden' : 'sr-only'}>La Facultad</h2>
-		<div class="grid items-center gap-8 md:grid-cols-2 md:gap-12">
-			{/* Izquierda: logo + eslogan */}
-			<div class="flex flex-col items-start gap-5">
-				<img
-					src={link(b.logo)}
-					alt="Facultad Internacional de Psicología y Psicoanálisis Lalangue"
-					class="h-auto max-w-[200px] sm:max-w-[240px]"
-					loading="lazy"
-				/>
-				<Rico
-					texto={b.eslogan}
-					class="mb-0 max-w-sm font-heading text-xl leading-snug text-ink [&_strong]:font-bold [&_strong]:text-brand sm:text-2xl"
-				/>
-			</div>
-			{/* Derecha: párrafos de la formación */}
-			<div class="space-y-3">
-				{b.parrafos.map((p) => (
-					<Rico texto={p} class="mb-0 text-content leading-relaxed text-ink/85" />
-				))}
-			</div>
-		</div>
-		{/* Pilares — grilla inferior de tarjetitas: cada pilar es una celda con
-		     su propio padding, borde y fondo (así quedan "cuadraditos") y un gap
-		     mayor entre celdas. */}
-		<div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-			{b.pilares.map((p) => (
-				<div class="flex items-start gap-4 rounded-xl border border-divider/30 bg-background p-6">
-					<span
-						class="flex size-11 shrink-0 items-center justify-center rounded-full border border-brand/15 bg-brand/[0.06] text-brand"
-						aria-hidden="true"
-					>
-						<svg
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="1.5"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							class="size-[1.2rem]"
-							set:html={iconosFacultad[p.icono]}
-						></svg>
-					</span>
-					<p class="mb-0 pt-1 text-sm leading-relaxed text-ink/85">{p.texto}</p>
-				</div>
-			))}
-		</div>
-	</div>
+	<BloqueFacultad
+		logo={b.logo}
+		eslogan={b.eslogan}
+		parrafos={b.parrafos}
+		pilares={b.pilares}
+		iconos={iconosFacultad}
+		secciones={secciones}
+	/>
 )}
 
 {/* Metodología — bloque de modalidad de cursada, misma estructura que
@@ -650,55 +546,13 @@ const iconosFacultad: Record<IconoFacultad, string> = {
      separador vino). Debajo: grilla gris de bullets de modalidad (2
      columnas) con iconos minimalistas del mismo tipo que Facultad. */}
 {b.tipo === 'metodologia' && (
-	<div class={secciones ? '' : 'mt-14'}>
-		<h2>{b.titulo}</h2>
-		<div class="mt-8 grid items-center gap-10 md:grid-cols-2 md:gap-14">
-			{/* Izquierda: sellos de metodología. */}
-			<Lema lema={b.lema} />
-			{/* Derecha: video (placeholder 16:9, sin src por ahora). */}
-			<div
-				class="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl bg-ink/[0.06]"
-				role="img"
-				aria-label="Video de la modalidad de cursada — próximamente"
-			>
-				<span class="flex flex-col items-center gap-3 text-ink/40">
-					<span class="flex size-14 items-center justify-center rounded-full bg-white text-brand">
-						<svg viewBox="0 0 24 24" fill="currentColor" class="ml-0.5 size-5" aria-hidden="true">
-							<path d="M8 5.5v13l11-6.5z" />
-						</svg>
-					</span>
-					<span class="text-sm">Video — próximamente</span>
-				</span>
-			</div>
-		</div>
-		{/* Bullets de modalidad: contenedor único con fondo gris; cada bullet
-		     centrado con el icono arriba (círculo blanco, un poco más grande) y
-		     el texto debajo. */}
-		<div class="mt-8 rounded-2xl bg-ink/[0.05] px-6 py-8 sm:px-10">
-			<div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-3">
-				{b.puntos.map((p) => (
-					<div class="flex flex-col items-center gap-3 text-center">
-						<span
-							class="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-brand"
-							aria-hidden="true"
-						>
-							<svg
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.5"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								class="size-6"
-								set:html={iconosMetodologia[p.icono]}
-							></svg>
-						</span>
-						<p class="mb-0 text-sm leading-snug text-ink">{p.texto}</p>
-					</div>
-				))}
-			</div>
-		</div>
-	</div>
+	<BloqueMetodologia
+		titulo={b.titulo}
+		lema={b.lema}
+		puntos={b.puntos}
+		iconos={iconosMetodologia}
+		secciones={secciones}
+	/>
 )}
 {/* Profesores — sección de docentes de cada formación. Copia de la landing del
      Máster (#profesores): carrusel de logos de las universidades de procedencia
