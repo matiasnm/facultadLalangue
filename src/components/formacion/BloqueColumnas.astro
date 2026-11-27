@@ -1,0 +1,39 @@
+---
+import BloqueRender from './BloqueRender.astro';
+import type { Bloque } from '../../data/componentes';
+
+interface Props {
+	primera: Bloque[];
+	segunda: Bloque[];
+	split?: '2-1' | '1-2';
+	fondoPrimera?: 'brand' | 'muted';
+	layout?: 'clasico' | 'secciones';
+}
+
+const { primera, segunda, split, fondoPrimera, layout } = Astro.props;
+---
+
+<div class="mt-6 grid gap-6 lg:grid-cols-3 lg:gap-8">
+	<div
+		class:list={[
+			split === '1-2' ? 'lg:col-span-1' : 'lg:col-span-2',
+			fondoPrimera === 'brand' && 'rounded-2xl border border-brand/10 bg-brand/5 p-6 sm:p-8',
+			fondoPrimera === 'muted' && 'rounded-2xl border border-divider/40 bg-muted p-6 sm:p-8',
+			'[&>*:first-child]:mt-0',
+		]}
+	>
+		{primera.map((bloque) => (
+			<BloqueRender bloque={bloque} layout={layout} />
+		))}
+	</div>
+	<div
+		class:list={[
+			split === '1-2' ? 'lg:col-span-2' : 'lg:col-span-1',
+			'[&>*:first-child]:mt-0',
+		]}
+	>
+		{segunda.map((bloque) => (
+			<BloqueRender bloque={bloque} layout={layout} />
+		))}
+	</div>
+</div>
