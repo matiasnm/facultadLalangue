@@ -1,0 +1,20 @@
+---
+import Contador from './Contador.astro';
+
+interface Props {
+	items: { valor: string; etiqueta: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="mt-6 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-3">
+	{items.map((c) => (
+		<li class="rounded-xl card p-5 text-center">
+			<span class="block font-display text-3xl font-semibold text-brand">
+				<Contador valor={c.valor} />
+			</span>
+			<span class="mt-1 block text-sm text-muted">{c.etiqueta}</span>
+		</li>
+	))}
+</ul>
