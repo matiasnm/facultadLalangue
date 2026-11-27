@@ -3,8 +3,8 @@ import { getCollection } from 'astro:content';
 import 'swiper/css';
 import 'swiper/css/a11y';
 import { link } from '../../lib/link.ts';
-import IconoChevron from '../IconoChevron.astro';
 import Boton from '../Boton.astro';
+import ControlesCarrusel from '../ControlesCarrusel.astro';
 import {Image} from "astro:assets";
 
 const imageFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/images/formaciones/*.{jpeg,jpg,png,webp}', { eager: true });
@@ -58,12 +58,12 @@ const slides = [...slideItems];
     </header>
     <formaciones-carousel-n data-course-count={slides.length}   class="relative left-1/2 block w-screen max-w-none -translate-x-1/2 px-0 pt-0">
       <div class="mx-auto mb-5 flex w-full max-w-[72rem] justify-end gap-2 px-5 max-[1024px]:max-w-[1024px]">
-        <button data-carousel-prev class="formaciones-n-nav" type="button" aria-label="Formación anterior">
-          <IconoChevron class="size-4 rotate-90" /><span>Anterior</span>
-        </button>
-        <button data-carousel-next class="formaciones-n-nav" type="button" aria-label="Formación siguiente">
-          <span>Siguiente</span><IconoChevron class="size-4 -rotate-90" />
-        </button>
+        <ControlesCarrusel
+          attrAnterior="data-carousel-prev"
+          attrSiguiente="data-carousel-next"
+          etiquetaAnterior="Formación anterior"
+          etiquetaSiguiente="Formación siguiente"
+        />
       </div>
       <div class="e-n-carousel swiper relative w-full overflow-hidden
   [&:not(.swiper-initialized)_.swiper-wrapper]:gap-2.5
@@ -97,15 +97,6 @@ const slides = [...slideItems];
     <Boton variant="beca" href="https://go.facultadlalangue.com/entrevista-directa">Postulate para una beca</Boton>
   </div>
 </section>
-
-<style>
-  .formaciones-n-nav { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 10px 16px; border: 1px solid color-mix(in srgb, var(--color-brand-dark) 17%, transparent); border-radius: 999px; color: var(--color-brand-dark); background: transparent; font: inherit; font-size: 12px; cursor: pointer; transition: background .2s, color .2s; }
-  .formaciones-n-nav:hover:not(:disabled) { background: var(--color-brand-dark); color: white; }
-  .formaciones-n-nav:disabled { opacity: .3; cursor: default; }
-  @media (prefers-reduced-motion: reduce) {
-    .formaciones-n-nav { transition: none; }
-  }
-</style>
 
 <script>
   import Swiper from 'swiper';

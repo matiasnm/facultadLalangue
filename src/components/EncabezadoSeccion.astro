@@ -1,0 +1,21 @@
+---
+interface Props {
+	eyebrow: string;
+	titulo: string;
+	nivel?: 1 | 2;
+	id?: string;
+	tituloClase?: string;
+}
+
+const {
+	eyebrow,
+	titulo,
+	nivel = 2,
+	id,
+	tituloClase = 'mt-2 text-2xl font-semibold sm:text-3xl',
+} = Astro.props;
+const Titulo = `h${nivel}`;
+---
+
+<p class="text-xs font-semibold uppercase tracking-widest text-accent">{eyebrow}</p>
+<Titulo id={id} class={tituloClase}>{titulo}</Titulo>

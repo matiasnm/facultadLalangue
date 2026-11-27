@@ -11,6 +11,8 @@
  * El slot permite agregar contenido bajo el lead (p. ej. la línea de recuento
  * de /textos o bajadas con markup inline como <code>).
  */
+import EncabezadoSeccion from './EncabezadoSeccion.astro';
+
 interface Props {
 	/** Kicker en uppercase (p. ej. "Institución"). */
 	eyebrow: string;
@@ -30,8 +32,7 @@ const h1Class =
 ---
 
 <header class="mt-6">
-	<p class="text-xs font-semibold uppercase tracking-widest text-accent">{eyebrow}</p>
-	<h1 class={h1Class}>{title}</h1>
+	<EncabezadoSeccion eyebrow={eyebrow} titulo={title} nivel={1} tituloClase={h1Class} />
 	{lead && <p class="mt-4 max-w-3xl text-lg leading-relaxed text-ink/80">{lead}</p>}
 	<slot />
 </header>

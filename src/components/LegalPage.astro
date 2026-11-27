@@ -5,6 +5,7 @@
  * slot. El contenido se renderiza con la tipografía del propio contenedor
  * (div con text-content leading-relaxed), sin clases adicionales.
  */
+import EncabezadoSeccion from './EncabezadoSeccion.astro';
 import VolverInicio from './VolverInicio.astro';
 
 interface Props {
@@ -21,8 +22,12 @@ const { title, eyebrow = 'Legal', updated } = Astro.props;
 	<VolverInicio />
 
 	<header class="mt-6 border-b border-divider/40 pb-6">
-		<p class="text-xs font-semibold uppercase tracking-widest text-accent">{eyebrow}</p>
-		<h1 class="mt-2 text-3xl font-semibold leading-tight sm:text-4xl">{title}</h1>
+		<EncabezadoSeccion
+			eyebrow={eyebrow}
+			titulo={title}
+			nivel={1}
+			tituloClase="mt-2 text-3xl font-semibold leading-tight sm:text-4xl"
+		/>
 		{updated && (
 			<p class="mt-3 text-sm text-muted">Última actualización: {updated}</p>
 		)}

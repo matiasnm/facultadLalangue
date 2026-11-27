@@ -14,6 +14,7 @@
  * prefers-reduced-motion. En build se traen los videos con getVivos()
  * (src/lib/youtube.ts); sin API key se muestran datos mock.
  */
+import EncabezadoSeccion from './EncabezadoSeccion.astro';
 import { getVivos } from '../lib/youtube';
 
 const { videos, esMock } = await getVivos();
@@ -33,10 +34,7 @@ const copias = [0, 1, 2] as const;
 	<div class="contenedor">
 		<div class="flex flex-wrap items-end justify-between gap-4">
 			<div>
-				<p class="text-xs font-semibold uppercase tracking-widest text-accent">YouTube</p>
-				<h2 id="vivos-titulo" class="mt-2 text-2xl font-semibold sm:text-3xl">
-					Últimos videos
-				</h2>
+				<EncabezadoSeccion eyebrow="YouTube" titulo="Últimos videos" id="vivos-titulo" />
 			</div>
 			<p class="text-sm text-muted">
 				{esMock ? 'Contenido de ejemplo' : 'Vivos y novedades del canal @facultadlalangue'}
