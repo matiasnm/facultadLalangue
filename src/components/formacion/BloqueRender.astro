@@ -12,6 +12,7 @@ import Rico from './Rico.astro';
 import Avatar from '../Avatar.astro';
 import Boton from '../Boton.astro';
 import LogoCarrusel from './LogoCarrusel.astro';
+import BloqueAdmision from './BloqueAdmision.astro';
 import BloqueArticula from './BloqueArticula.astro';
 import BloqueBeneficio from './BloqueBeneficio.astro';
 import BloqueBeneficios from './BloqueBeneficios.astro';
@@ -31,6 +32,7 @@ import BloqueFaq from './BloqueFaq.astro';
 import BloqueLista from './BloqueLista.astro';
 import BloqueMetodologia from './BloqueMetodologia.astro';
 import BloquePersona from './BloquePersona.astro';
+import BloquePlanes from './BloquePlanes.astro';
 import BloqueStats from './BloqueStats.astro';
 import BloqueTarjetas from './BloqueTarjetas.astro';
 import BloqueTexto from './BloqueTexto.astro';
@@ -712,65 +714,15 @@ const iconosFacultad: Record<IconoFacultad, string> = {
      card: cabecera roja con título, cuerpo blanco centrado con precio en rojo
      y botón invertido. */}
 {b.tipo === 'admision' && (
-	<section
-		class={`scroll-mt-24 overflow-hidden bg-night bg-cover bg-center py-16 sm:py-20${secciones ? '' : ' full-bleed'}`}
-		style={`background-image: linear-gradient(color-mix(in srgb, var(--color-brand-dark) 85%, transparent), color-mix(in srgb, var(--color-brand-dark) 85%, transparent)), url('${link(b.fondo)}')`}
-		aria-label={b.izqTitulo}
-	>
-		<div class="contenedor grid grid-cols-1 gap-10 md:gap-14 lg:grid-cols-2">
-			{/* Columna izquierda: título y puntos con check (flex para repartir el alto). */}
-			<div class="flex flex-col pt-4 md:pt-5">
-				<h2 class="text-white uppercase">{b.izqTitulo}</h2>
-				{b.izqTexto && <p class="mb-0 text-white/85">{b.izqTexto}</p>}
-				<ul class="mt-4 m-0 flex flex-1 list-none flex-col justify-between gap-3 p-0 md:mt-6">
-					{b.izqBullets.map((bullet) => (
-						<li class="flex items-start gap-3 text-white/85">
-							<span class="mt-0.5 flex size-5 flex-shrink-0 items-center justify-center rounded-full bg-white/15 text-accent" aria-hidden="true">
-								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="size-3">
-									<path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
-								</svg>
-							</span>
-							<span>{bullet}</span>
-						</li>
-					))}
-				</ul>
-			</div>
-			{/* Columna derecha: card de matrícula — cabecera roja + cuerpo blanco centrado. */}
-			<div class="overflow-hidden rounded-2xl bg-white text-center">
-				<div class="bg-brand px-6 py-4 md:px-8 md:py-5">
-					<h2 class="text-white uppercase">{b.derTitulo}</h2>
-				</div>
-				<div class="flex flex-col items-center gap-2 px-6 py-6 md:px-8 md:py-8">
-					{b.derContenido.map((linea) => {
-						const precioSolo = /^€[\d.,]+$/.test(linea);
-						if (precioSolo) {
-							return (
-								<p class="mb-0 font-display text-4xl font-semibold leading-none text-brand">{linea}</p>
-							);
-						}
-						if (linea.includes('→')) {
-							const [antes, despues] = linea.split('→');
-							return (
-								<p class="mb-0 text-brand/85">
-									<s class="text-brand/60">{antes.trim()}</s>
-									{' → '}
-									{despues.trim()}
-								</p>
-							);
-						}
-						return <p class="mb-0 text-brand/85">{linea}</p>;
-					})}
-					<Boton
-						variant="primario"
-						clase="mt-4"
-						href="https://go.facultadlalangue.com/entrevista-directa"
-					>
-						Agendar entrevista de admisión
-					</Boton>
-				</div>
-			</div>
-		</div>
-	</section>
+	<BloqueAdmision
+		fondo={b.fondo}
+		izqTitulo={b.izqTitulo}
+		izqTexto={b.izqTexto}
+		izqBullets={b.izqBullets}
+		derTitulo={b.derTitulo}
+		derContenido={b.derContenido}
+		secciones={secciones}
+	/>
 )}
 
 {/* Planes de financiación — banda full-bleed de tarjetas de precio con fondo
@@ -780,44 +732,13 @@ const iconosFacultad: Record<IconoFacultad, string> = {
      período (Roboto Serif), features separadas por líneas y botón "Inscribirme"
      al checkout del campus. id (p. ej. "precios") es el ancla del CTA. */}
 {b.tipo === 'planes' && (
-	<section
-		id={b.id ?? undefined}
-		class={`scroll-mt-24 overflow-hidden bg-night bg-cover bg-center py-16 sm:py-20${secciones ? '' : ' full-bleed'}`}
-		style={`background-image: linear-gradient(color-mix(in srgb, var(--color-brand-dark) 85%, transparent), color-mix(in srgb, var(--color-brand-dark) 85%, transparent)), url('${link(b.fondo)}')`}
-		aria-label={b.titulo}
-	>
-		<div class="contenedor">
-			<h2 class="text-center text-white">{b.titulo}</h2>
-			<ul class="mt-10 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-3">
-				{b.planes.map((p) => (
-					<li class="flex flex-col rounded-2xl bg-white p-7 text-center">
-						<h3 class="font-display text-xl font-bold uppercase tracking-wide text-ink-strong">{p.titulo}</h3>
-						<div class="mt-4">
-							{p.original && <s class="block text-sm font-semibold text-ink/40">{p.original}</s>}
-							<p class="mb-0 font-display text-5xl font-bold leading-none text-brand">
-								<span aria-hidden="true">{p.moneda ?? '€'}</span>{p.precio}
-							</p>
-							<span class="mt-1 block font-serif text-xs font-medium uppercase tracking-widest text-muted">{p.periodo}</span>
-						</div>
-						<ul class="mt-5 flex-1 list-none divide-y divide-divider/40 p-0 text-sm text-ink/80">
-							{p.features.map((f) => (
-								<li class="py-2.5">{f}</li>
-							))}
-						</ul>
-						<Boton
-							variant="primario"
-							flex
-							clase="mt-6 self-center"
-							href={link(p.href)}
-							{...(p.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-						>
-							Inscribirme
-						</Boton>
-					</li>
-				))}
-			</ul>
-		</div>
-	</section>
+	<BloquePlanes
+		titulo={b.titulo}
+		fondo={b.fondo}
+		planes={b.planes}
+		id={b.id}
+		secciones={secciones}
+	/>
 )}
 
 {/* Clase abierta — anuncio "Vive la experiencia: Clase abierta sin costo"
