@@ -1,0 +1,21 @@
+---
+interface Props {
+	texto: string;
+	nivel?: 2 | 3 | 4;
+	kicker?: string;
+	id?: string;
+}
+
+const { texto, nivel = 2, kicker, id } = Astro.props;
+---
+
+{kicker && (
+	<p class="mt-14 text-xs font-semibold uppercase tracking-widest text-accent">{kicker}</p>
+)}
+{nivel === 3 ? (
+	<h3 id={id} class="mt-10 scroll-mt-24">{texto}</h3>
+) : nivel === 4 ? (
+	<h4 id={id} class="mt-6 scroll-mt-24">{texto}</h4>
+) : (
+	<h2 id={id} class="mt-14 scroll-mt-24 first:mt-0">{texto}</h2>
+)}
