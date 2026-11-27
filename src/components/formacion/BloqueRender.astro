@@ -9,18 +9,20 @@
  * formaciones.ts) y los renderizan a través de este componente.
  */
 import Rico from './Rico.astro';
-import Contador from './Contador.astro';
 import Avatar from '../Avatar.astro';
 import Boton from '../Boton.astro';
-import IconoChevron from '../IconoChevron.astro';
 import LogoCarrusel from './LogoCarrusel.astro';
 import Lema from './Lema.astro';
+import BloqueArticula from './BloqueArticula.astro';
 import BloqueBeneficio from './BloqueBeneficio.astro';
 import BloqueBeneficios from './BloqueBeneficios.astro';
 import BloqueCarruselLogos from './BloqueCarruselLogos.astro';
+import BloqueCertificacion from './BloqueCertificacion.astro';
 import BloqueChips from './BloqueChips.astro';
 import BloqueCita from './BloqueCita.astro';
+import BloqueClaseAbierta from './BloqueClaseAbierta.astro';
 import BloqueContadores from './BloqueContadores.astro';
+import BloqueCta from './BloqueCta.astro';
 import BloqueEnlace from './BloqueEnlace.astro';
 import BloqueEquipo from './BloqueEquipo.astro';
 import BloqueFaq from './BloqueFaq.astro';
@@ -28,6 +30,7 @@ import BloqueLista from './BloqueLista.astro';
 import BloquePersona from './BloquePersona.astro';
 import BloqueTexto from './BloqueTexto.astro';
 import BloqueTitulo from './BloqueTitulo.astro';
+import BloqueTotalBeneficios from './BloqueTotalBeneficios.astro';
 // Auto-import para el bloque `columnas`: dibuja bloques anidados reutilizando
 // este mismo render (2/3 + 1/3, tarjetas en panel con fondo, etc.).
 import BloqueRender from './BloqueRender.astro';
@@ -132,30 +135,13 @@ const iconosFacultad: Record<IconoFacultad, string> = {
 {/* Total de beneficios — tarjeta destacada con contador animado (€1.363,
      igual que el original: contador con prefijo €, miles con punto). */}
 {b.tipo === 'total-beneficios' && (
-	<div class="mt-6 rounded-2xl border border-dashed border-accent/50 bg-accent/5 p-6 text-center">
-		<p class="text-xs font-semibold uppercase tracking-widest text-muted">{b.titulo}</p>
-		<p class="mt-1 font-display text-4xl font-semibold text-brand">
-			<Contador valor={b.valor} delimiter="." />
-		</p>
-		{/* Cierre: en 'secciones' la `nota` se reemplaza por el h2 + texto + botón
-		     de entrevista (CTA que antes era su propia sección aparte). */}
-		{secciones && b.cierre ? (
-			<>
-				<h2 class="mt-8">{b.cierre.encabezado}</h2>
-				<p class="mt-3 text-lg font-medium text-ink-strong">{b.cierre.texto}</p>
-				<Boton
-					variant="primario"
-					clase="mt-6"
-					href={link(b.cierre.accion.href)}
-					{...(/^https?:\/\//.test(b.cierre.accion.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-				>
-					{b.cierre.accion.etiqueta}
-				</Boton>
-			</>
-		) : (
-			<p class="mt-2 text-sm text-ink/70">{b.nota}</p>
-		)}
-	</div>
+	<BloqueTotalBeneficios
+		titulo={b.titulo}
+		valor={b.valor}
+		nota={b.nota}
+		cierre={b.cierre}
+		secciones={secciones}
+	/>
 )}
 
 {/* Cita — blockquote con autor */}
@@ -220,17 +206,7 @@ const iconosFacultad: Record<IconoFacultad, string> = {
      el footer va pegado debajo, sin separaciones. Estructura mínima: la section
      full-bleed tiene UN contenedor central con el padding para el texto. */}
 {b.tipo === 'cta' && (
-	<section class={`bg-brand py-16 text-center sm:py-20${secciones ? '' : ' full-bleed mt-12'}`}>
-		<div class="contenedor">
-			<h2 class="text-white">{b.titulo}</h2>
-			{b.subtitulo && <p class="mt-2 text-white/85">{b.subtitulo}</p>}
-			{b.acciones.map((a) => (
-				<Boton variant="invertido" clase="mt-6" href={link(a.href)}>
-					{a.etiqueta}
-				</Boton>
-			))}
-		</div>
-	</section>
+	<BloqueCta titulo={b.titulo} subtitulo={b.subtitulo} acciones={b.acciones} secciones={secciones} />
 )}
 
 {/* Enlace — link destacado del cuerpo (programa, checkout, entrevista…).
@@ -607,32 +583,7 @@ const iconosFacultad: Record<IconoFacultad, string> = {
      clave usa un tamaño propio de escala (1.75rem), siempre por debajo del
      h1 y a tono con el h2 de la sección. */}
 {b.tipo === 'articula' && (
-	<section
-		class={`scroll-mt-24 bg-gradient-to-b from-white to-surface py-16 sm:py-20${secciones ? '' : ' full-bleed mt-8'}`}
-		aria-label={b.titulo}
-	>
-		<div class="contenedor">
-			<h2>{b.titulo}</h2>
-			<div class="mt-8 flex flex-col-reverse gap-10 md:grid md:grid-cols-2 md:gap-14 lg:gap-20">
-
-				{/* Izquierda: lema institucional, alineado a la izquierda. */}
-				<Lema lema={b.lema} />
-				{/* Derecha: ejes numerados — la lista cubre el alto del contenedor
-				     (la columna del lema es más alta; justify-between reparte los
-				     ejes a lo largo de todo el alto). */}
-				<ol class="mt-0 flex h-full list-none flex-col justify-between gap-4 p-0">
-					{b.puntos.map((p, i) => (
-						<li class="flex items-start gap-4">
-							<span class="w-[60px] shrink-0 text-center font-heading text-[2.5rem] font-bold leading-none text-brand">
-								{i + 1}
-							</span>
-							<span class="text-content leading-relaxed text-ink/85">{p}</span>
-						</li>
-					))}
-				</ol>
-			</div>
-		</div>
-	</section>
+	<BloqueArticula titulo={b.titulo} lema={b.lema} puntos={b.puntos} secciones={secciones} />
 )}
 
 {/* Facultad — bloque institucional compacto, copia más chica de las secciones
@@ -980,63 +931,17 @@ const iconosFacultad: Record<IconoFacultad, string> = {
      mínima: la section tiene UN solo contenedor central con el padding; dentro
      un grid de 2 columnas. Los márgenes viven donde está el texto. */}
 {b.tipo === 'certificacion' && (
-	<section
-		class={`scroll-mt-24${secciones ? ' py-14 sm:py-16' : ' bg-surface py-16 sm:py-20 full-bleed mt-14'}`}
-		id="certificacion"
-		aria-label={b.titulo}
-	>
-		<div class="contenedor">
-			<div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-				{/* Columna izquierda: título, intro, puntos con check y botón. */}
-				<div>
-					<h2>{b.titulo}</h2>
-					<Rico
-						texto={b.intro}
-						class="mt-4 text-content leading-relaxed text-ink/85"
-					/>
-					<ul class="mt-6 flex list-none flex-col gap-3 p-0">
-						{b.puntos.map((punto) => (
-							<li class="flex items-start gap-3 text-content leading-snug text-ink">
-								<span set:html={checkIcon} />
-								<span>{punto}</span>
-							</li>
-						))}
-					</ul>
-					{b.nota && (
-						<p class="mb-0 mt-4 text-xs leading-relaxed text-muted">
-							{b.nota}
-						</p>
-					)}
-					{b.enlace && (
-						<Boton
-							variant="primario"
-							flex
-							clase="mt-8"
-							href={link(b.enlace.href)}
-							target="_blank"
-							rel="noopener"
-						>
-							{b.enlace.etiqueta}
-						</Boton>
-					)}
-				</div>
-				{/* Columna derecha: el diploma de muestra (figura con su propia nota). */}
-				<figure class="m-0">
-					<img
-						src={link(b.foto)}
-						alt="Diploma de muestra"
-						class="w-full rounded-xl shadow-md"
-						loading="lazy"
-					/>
-					{b.notaDiploma && (
-						<figcaption class="mt-2 text-center text-xs text-muted">
-							{b.notaDiploma}
-						</figcaption>
-					)}
-				</figure>
-			</div>
-		</div>
-	</section>
+	<BloqueCertificacion
+		titulo={b.titulo}
+		intro={b.intro}
+		puntos={b.puntos}
+		foto={b.foto}
+		enlace={b.enlace}
+		nota={b.nota}
+		notaDiploma={b.notaDiploma}
+		checkIcon={checkIcon}
+		secciones={secciones}
+	/>
 )}
 
 {/* Admisión — sección full-bleed (utilidad full-bleed) con fondo:
@@ -1163,44 +1068,14 @@ const iconosFacultad: Record<IconoFacultad, string> = {
      pestaña nueva, hover grow) y debajo el botón "ver clase" con el ícono de
      play. No es full-bleed: vive dentro del contenedor de la página. */}
 {b.tipo === 'clase-abierta' && (
-	<div class={secciones ? '' : 'mt-14'}>
-		<div class="grid items-center gap-10 md:grid-cols-2 md:gap-14">
-			<div>
-				<h2>
-					<span class="text-brand">{b.kicker}</span>
-					<br />
-					{b.titulo}
-				</h2>
-				<Rico texto={b.descripcion} class="mt-4 text-content leading-relaxed text-ink/85" />
-			</div>
-			<div class="flex flex-col items-center gap-5">
-				<a
-					href={link(b.video.href)}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="group relative block w-full max-w-[560px] overflow-hidden rounded-2xl transition-transform duration-300 hover:scale-[1.02]"
-				>
-					<img
-						src={link(b.video.imagen)}
-						alt={b.video.alt ?? b.titulo}
-						class="aspect-video w-full object-cover"
-						loading="lazy"
-					/>
-				</a>
-				<Boton
-					variant="compacto"
-					href={link(b.video.href)}
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<svg viewBox="0 0 24 24" fill="currentColor" class="size-4" aria-hidden="true">
-						<path d="M8 5.5v13l11-6.5z" />
-					</svg>
-					{b.etiqueta}
-				</Boton>
-			</div>
-		</div>
-	</div>
+	<BloqueClaseAbierta
+		kicker={b.kicker}
+		titulo={b.titulo}
+		descripcion={b.descripcion}
+		video={b.video}
+		etiqueta={b.etiqueta}
+		secciones={secciones}
+	/>
 )}
 
 {/* Slider de PROFESORES: autoplay sin puntitos. Soporta varios sliders por

@@ -1,0 +1,50 @@
+---
+import Boton from '../Boton.astro';
+import Rico from './Rico.astro';
+import { link } from '../../lib/link';
+
+interface Props {
+	kicker: string;
+	titulo: string;
+	descripcion: string;
+	video: { imagen: string; href: string; alt?: string };
+	etiqueta?: string;
+	secciones: boolean;
+}
+
+const { kicker, titulo, descripcion, video, etiqueta, secciones } = Astro.props;
+---
+
+<div class={secciones ? '' : 'mt-14'}>
+	<div class="grid items-center gap-10 md:grid-cols-2 md:gap-14">
+		<div>
+			<h2>
+				<span class="text-brand">{kicker}</span>
+				<br />
+				{titulo}
+			</h2>
+			<Rico texto={descripcion} class="mt-4 text-content leading-relaxed text-ink/85" />
+		</div>
+		<div class="flex flex-col items-center gap-5">
+			<a
+				href={link(video.href)}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="group relative block w-full max-w-[560px] overflow-hidden rounded-2xl transition-transform duration-300 hover:scale-[1.02]"
+			>
+				<img
+					src={link(video.imagen)}
+					alt={video.alt ?? titulo}
+					class="aspect-video w-full object-cover"
+					loading="lazy"
+				/>
+			</a>
+			<Boton variant="compacto" href={link(video.href)} target="_blank" rel="noopener noreferrer">
+				<svg viewBox="0 0 24 24" fill="currentColor" class="size-4" aria-hidden="true">
+					<path d="M8 5.5v13l11-6.5z" />
+				</svg>
+				{etiqueta}
+			</Boton>
+		</div>
+	</div>
+</div>

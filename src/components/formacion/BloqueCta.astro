@@ -1,0 +1,25 @@
+---
+import Boton from '../Boton.astro';
+import { link } from '../../lib/link';
+
+interface Props {
+	titulo: string;
+	subtitulo?: string;
+	acciones: { etiqueta: string; href: string }[];
+	secciones: boolean;
+}
+
+const { titulo, subtitulo, acciones, secciones } = Astro.props;
+---
+
+<section class={`bg-brand py-16 text-center sm:py-20${secciones ? '' : ' full-bleed mt-12'}`}>
+	<div class="contenedor">
+		<h2 class="text-white">{titulo}</h2>
+		{subtitulo && <p class="mt-2 text-white/85">{subtitulo}</p>}
+		{acciones.map((a) => (
+			<Boton variant="invertido" clase="mt-6" href={link(a.href)}>
+				{a.etiqueta}
+			</Boton>
+		))}
+	</div>
+</section>
