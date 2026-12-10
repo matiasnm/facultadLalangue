@@ -20,22 +20,7 @@ export type PersonaPlantel = {
 	foto?: string;
 };
 
-/** Sin títulos, sin acentos, lowercase, un solo espacio. */
-export function normalizarNombre(nombre: string): string {
-	return nombre
-		.toLowerCase()
-		.normalize('NFD')
-		.replace(/[\u0300-\u036f]/g, '')
-		.replace(/^(lic\.?|dra?\.?|mtr\.?|mg\.?|prof\.?|esp\.?)\s+/i, '')
-		.replace(/\s+/g, ' ')
-		.trim();
-}
-
-/** Siglas del avatar placeholder: "Juan Manuel Martínez" → "JM". */
-export function siglasDe(nombre: string): string {
-	const palabras = normalizarNombre(nombre).split(/\s+/).filter(Boolean);
-	return palabras.slice(0, 2).map((p) => p.charAt(0).toUpperCase()).join('');
-}
+import { normalizarNombre } from '../lib/persona';
 
 /** Fotos de perfil donde el archivo de /conocenos NO coincide 1:1 con el
  *  nombre normalizado del plantel (nombre sin título, guiando el archivo). */
