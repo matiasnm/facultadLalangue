@@ -14,12 +14,20 @@
  *  - 'simple' (sin campo `intro`): misma tipografía, contenido en una columna
  *    y las cards de meta en grilla de 3.
  */
-import type { Formacion } from '../../data/formaciones';
 import { INSIGNIAS_INSTITUCIONALES } from '../../data/componentes';
 import Rico from './Rico.astro';
 
 interface Props {
-	formacion: Formacion;
+	formacion: {
+		titulo: string;
+		categoria: string;
+		descripcion: string;
+		intro?: string | string[];
+		kicker?: string;
+		duracion?: string;
+		modalidad?: string;
+		dirigidoA?: string;
+	};
 }
 
 const { formacion } = Astro.props;
