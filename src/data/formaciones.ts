@@ -100,6 +100,10 @@ export interface Formacion {
 	duracion: string;
 	modalidad: string;
 	dirigidoA: string;
+	/** Imagen de portada (archivo en src/assets/images/formaciones). */
+	imagen: string;
+	/** Orden en listados/carruseles. */
+	peso?: number;
 	/**
 	 * Grupos (`seccion(...)`) que forman la página, en orden. Igual en todas
 	 * las formaciones: cada grupo se renderiza en su propio <section> apilado.
@@ -141,6 +145,18 @@ export const formaciones: Formacion[] = [
 		duracion: '2 años (72 semanas)',
 		modalidad: '100% online',
 		dirigidoA: 'Profesionales con formación previa en psicología, psicoterapia u otras disciplinas afines',
+		imagen: 'metapsicologia1-1024x576.webp',
+		peso: 6,
+		imagen: 'Psicopatologia1080-1024x576.webp',
+		peso: 5,
+		imagen: 'Parejas-1024x576.webp',
+		peso: 4,
+		imagen: 'SubjetividadDigital-1-1024x576.webp',
+		peso: 3,
+		imagen: 'diploPsicoterapia-1024x576.webp',
+		peso: 2,
+		imagen: 'Master1080-1024x576.webp',
+		peso: 1,
 		secciones: [
 			// 1. Metodología
 			// (La intro y las insignias institucionales viven en el hero: esta
