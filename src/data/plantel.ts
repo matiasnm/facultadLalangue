@@ -1,16 +1,40 @@
 /**
  * Datos del plantel académico (archivado en el roadmap).
  *
- * Secciones extraídas de docs/plantel-academico-contenido.md: decana, directores
- * académicos, comité científico y plantel docente. Cada persona se modela como
- * bloque `persona` (perfil) o `equipo` (grid). El render se define UNA VEZ en
- * BloqueRender; el roadmap las muestra en su sección "componentes sin utilizar".
+ * Directores y docentes se leen desde la content collection `docentes`
+ * (fuente única). Decana y Comité Científico quedan declarados acá
+ * (no tienen entrada en la collection).
  */
+import { getCollection } from 'astro:content';
 import { titulo, texto, persona, equipo, tarjetas } from './componentes';
-import { directores, docentes } from './docentes';
 import type { BloquePagina } from './componentes';
 
-export const plantelSecciones: BloquePagina[] = [
+function fotoDeConocenos(foto: string | undefined): string | undefined {
+	if (!foto) return undefined;
+	const name = foto.split('/').pop();
+	return name ? `/conocenos/${name}` : undefined;
+}
+
+export async function getPlantelSecciones(): Promise<BloquePagina[]> {
+	const entradas = await getCollection('docentes');
+	const personas = entradas
+		.map((e) => ({
+			nombre: e.data.nombre,
+			titulo: e.data.puesto,
+			foto: fotoDeConocenos(e.data.foto),
+			bio: e.body?.trim() ? e.body.trim().split(/\n\s*\n/).map((x: string) => x.trim()).filter(Boolean) : undefined,
+			peso: Number.isFinite(e.data.peso) ? (e.data.peso as number) : undefined,
+		}))
+		.sort((a, b) => (a.peso ?? 999) - (b.peso ?? 999) || a.nombre.localeCompare(b.nombre, 'es'));
+
+	const directores = personas
+		.filter((p) => /director(?:a)?\s+acad[eé]mic/i.test(p.titulo ?? ''))
+		.map(({ peso, ...r }) => r);
+	const docentes = personas
+		.filter((p) => !/director(?:a)?\s+acad[eé]mic/i.test(p.titulo ?? '') && !/decana/i.test(p.titulo ?? ''))
+		.map(({ peso, ...r }) => r);
+
+	return [
 	/* ── Introducción ──────────────────────────────────────────────────── */
 	titulo('El equipo docente Lalangue'),
 	texto([
@@ -74,4 +98,5 @@ export const plantelSecciones: BloquePagina[] = [
 		{ titulo: 'Diplomatura en Psicopatología Infanto-Juvenil', href: '/psicopatologia-infanto-juvenil/' },
 		{ titulo: 'Diplomatura en Metapsicología: Introducción a la teoría psicoanalítica', href: '/metapsicologia/' },
 	]),
-];
+	];
+}

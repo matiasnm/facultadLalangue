@@ -9,7 +9,7 @@ import BloqueRender from '../components/formacion/BloqueRender.astro';
 import ComponenteComun from '../components/formacion/ComponenteComun.astro';
 import ModalPersona from '../components/ModalPersona.astro';
 import { facultadSecciones } from '../data/facultad';
-import { plantelSecciones } from '../data/plantel';
+import { getPlantelSecciones } from '../data/plantel';
 import { paletas, defaultTokens } from '../data/paletas';
 import { isotipoSlots, globalStyles, designCriteria, menuStyles, samples } from '../data/roadmap';
 import {
@@ -30,6 +30,7 @@ import {
 } from '../data/roadmap-ejemplos';
 import { base, link } from '../lib/link';
 const lastUpdated = '2026-11-26';
+const plantelSecciones = await getPlantelSecciones();
 
 ---
 
