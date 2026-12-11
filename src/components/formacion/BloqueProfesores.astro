@@ -1,7 +1,9 @@
 ---
 import LogoCarrusel from './LogoCarrusel.astro';
 import Rico from './Rico.astro';
+import { Image } from 'astro:assets';
 import { link } from '../../lib/link';
+import { dimsForPublic } from '../../lib/image-meta';
 import type { Logo } from '../../data/componentes';
 
 interface Props {
@@ -38,12 +40,7 @@ const {
 				{profesores.map((p) => (
 					<li class="w-60 shrink-0 snap-start sm:w-64">
 						<figure class="m-0">
-							<img
-								src={link(p.foto)}
-								alt={p.nombre}
-								class="aspect-[3/4] w-full rounded-2xl object-cover"
-								loading="lazy"
-							/>
+							<Image src={link(p.foto)} alt={p.nombre} class="aspect-[3/4] w-full rounded-2xl object-cover" loading="lazy" width={dimsForPublic(p.foto)?.width ?? 800} height={dimsForPublic(p.foto)?.height ?? 1000} />
 							<figcaption class="mt-3 text-center text-sm font-medium text-ink-strong">
 								{p.nombre}
 							</figcaption>

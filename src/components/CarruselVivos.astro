@@ -14,6 +14,7 @@
  * prefers-reduced-motion. En build se traen los videos con getVivos()
  * (src/lib/youtube.ts); sin API key se muestran datos mock.
  */
+import { Image } from 'astro:assets';
 import EncabezadoSeccion from './EncabezadoSeccion.astro';
 import { getVivos } from '../lib/youtube';
 
@@ -65,12 +66,7 @@ const copias = [0, 1, 2] as const;
 							>
 								<div class="relative aspect-video w-full overflow-hidden bg-surface">
 									{v.thumbnail ? (
-										<img
-											src={v.thumbnail}
-											alt=""
-											loading={copia === 1 && i < 2 ? 'eager' : 'lazy'}
-											class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-										/>
+										<Image src={v.thumbnail} alt="" loading={copia === 1 && i < 2 ? 'eager' : 'lazy'} class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" width={480} height={270} />
 									) : (
 										<div class="flex h-full w-full items-center justify-center text-muted">
 											<span class="font-display text-xs uppercase tracking-wide">Video</span>

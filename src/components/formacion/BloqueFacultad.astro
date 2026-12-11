@@ -1,6 +1,8 @@
 ---
 import Rico from './Rico.astro';
+import { Image } from 'astro:assets';
 import { link } from '../../lib/link';
+import { dimsForPublic } from '../../lib/image-meta';
 import type { IconoFacultad } from '../../data/componentes';
 
 interface Props {
@@ -19,12 +21,7 @@ const { logo, eslogan, parrafos, pilares, iconos, secciones } = Astro.props;
 	<h2 class={secciones ? 'hidden' : 'sr-only'}>La Facultad</h2>
 	<div class="grid items-center gap-8 md:grid-cols-2 md:gap-12">
 		<div class="flex flex-col items-start gap-5">
-			<img
-				src={link(logo)}
-				alt="Facultad Internacional de Psicología y Psicoanálisis Lalangue"
-				class="h-auto max-w-[200px] sm:max-w-[240px]"
-				loading="lazy"
-			/>
+			<Image src={link(logo)} alt="Facultad Internacional de Psicología y Psicoanálisis Lalangue" class="h-auto max-w-[200px] sm:max-w-[240px]" loading="lazy" width={dimsForPublic(logo)?.width ?? 300} height={dimsForPublic(logo)?.height ?? 113} />
 			<Rico
 				texto={eslogan}
 				class="mb-0 max-w-sm font-heading text-xl leading-snug text-ink [&_strong]:font-bold [&_strong]:text-brand sm:text-2xl"

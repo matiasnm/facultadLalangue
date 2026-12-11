@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Sample from '../components/Sample.astro';
 import Botones from '../components/roadmap/Botones.astro';
@@ -532,11 +533,7 @@ const plantelSecciones = await getPlantelSecciones();
 							{ s.sample === 'logo' ? (
 								<Sample onLight>
 									<a href={base || '/'} class="inline-flex items-center gap-[1.4063rem] hover:no-underline">
-										<img
-											src={base + 'isotipo.svg'}
-											alt="Logo FIPP Lalangue"
-											class="h-[calc(var(--spacing)*var(--logo-h,11))] w-auto"
-										/>
+										<Image src={base + 'isotipo.svg'} alt="Logo FIPP Lalangue" class="h-[calc(var(--spacing)*var(--logo-h,11))] w-auto" width={68} height={79} />
 										<LogoTexto scale="mini" />
 									</a>
 								</Sample>

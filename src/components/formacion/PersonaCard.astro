@@ -15,7 +15,9 @@
 import Rico from './Rico.astro';
 import Avatar from '../Avatar.astro';
 import { siglasDe } from '../../lib/persona';
+import { Image } from 'astro:assets';
 import { link } from '../../lib/link';
+import { dimsForPublic } from '../../lib/image-meta';
 
 interface Persona {
 	nombre: string;
@@ -51,12 +53,7 @@ const bio = Array.isArray(p.bio) ? p.bio : p.bio ? [p.bio] : [];
 			{fotoGrande ? (
 				<Fragment>
 					{p.foto ? (
-						<img
-							src={link(p.foto)}
-							alt={p.nombre}
-							class="mx-auto aspect-[4/5] w-full max-w-[300px] rounded-xl object-cover"
-							loading="lazy"
-						/>
+						<Image src={link(p.foto)} alt={p.nombre} class="mx-auto aspect-[4/5] w-full max-w-[300px] rounded-xl object-cover" loading="lazy" width={dimsForPublic(p.foto)?.width ?? 800} height={dimsForPublic(p.foto)?.height ?? 1000} />
 					) : (
 						<span class="flex justify-center">
 							<Avatar name={p.nombre} class="h-24 w-24 text-2xl" />
@@ -71,12 +68,7 @@ const bio = Array.isArray(p.bio) ? p.bio : p.bio ? [p.bio] : [];
 				<Fragment>
 					<span class="flex w-full items-center gap-4">
 						{p.foto ? (
-							<img
-								src={link(p.foto)}
-								alt={p.nombre}
-								class="h-16 w-16 shrink-0 rounded-full object-cover"
-								loading="lazy"
-							/>
+							<Image src={link(p.foto)} alt={p.nombre} class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" width={dimsForPublic(p.foto)?.width ?? 800} height={dimsForPublic(p.foto)?.height ?? 1000} />
 						) : (
 							<Avatar name={p.nombre} class="h-16 w-16 text-lg" />
 						)}
@@ -108,12 +100,7 @@ const bio = Array.isArray(p.bio) ? p.bio : p.bio ? [p.bio] : [];
 			{fotoGrande ? (
 				<Fragment>
 					{p.foto ? (
-						<img
-							src={link(p.foto)}
-							alt={p.nombre}
-							class="mx-auto aspect-[4/5] w-full max-w-[300px] rounded-xl object-cover"
-							loading="lazy"
-						/>
+						<Image src={link(p.foto)} alt={p.nombre} class="mx-auto aspect-[4/5] w-full max-w-[300px] rounded-xl object-cover" loading="lazy" width={dimsForPublic(p.foto)?.width ?? 800} height={dimsForPublic(p.foto)?.height ?? 1000} />
 					) : (
 						<span class="flex justify-center">
 							<Avatar name={p.nombre} class="h-24 w-24 text-2xl" />
@@ -127,12 +114,7 @@ const bio = Array.isArray(p.bio) ? p.bio : p.bio ? [p.bio] : [];
 			) : (
 				<div class="flex items-center gap-4">
 					{p.foto ? (
-						<img
-							src={link(p.foto)}
-							alt={p.nombre}
-							class="h-16 w-16 shrink-0 rounded-full object-cover"
-							loading="lazy"
-						/>
+						<Image src={link(p.foto)} alt={p.nombre} class="h-16 w-16 shrink-0 rounded-full object-cover" loading="lazy" width={dimsForPublic(p.foto)?.width ?? 800} height={dimsForPublic(p.foto)?.height ?? 1000} />
 					) : (
 						<Avatar name={p.nombre} class="h-16 w-16 text-lg" />
 					)}

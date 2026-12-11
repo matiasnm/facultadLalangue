@@ -1,7 +1,9 @@
 ---
 import Boton from '../Boton.astro';
 import Rico from './Rico.astro';
+import { Image } from 'astro:assets';
 import { link } from '../../lib/link';
+import { dimsForPublic } from '../../lib/image-meta';
 
 interface Props {
 	titulo: string;
@@ -42,12 +44,7 @@ const { titulo, modulos, intro, enlace, secciones } = Astro.props;
 				{modulos.map((m) => (
 					<li class="w-[82vw] shrink-0 sm:w-[48vw] lg:w-[30rem] pe-5">
 						<figure class="m-0">
-							<img
-								src={link(m.foto)}
-								alt={m.nombre}
-								class="aspect-video w-full rounded-2xl object-cover"
-								loading="lazy"
-							/>
+							<Image src={link(m.foto)} alt={m.nombre} class="aspect-video w-full rounded-2xl object-cover" loading="lazy" width={dimsForPublic(m.foto)?.width ?? 1920} height={dimsForPublic(m.foto)?.height ?? 1080} />
 							<figcaption class="mt-4 text-center text-sm font-medium leading-snug text-ink-strong">
 								{m.nombre}
 							</figcaption>
@@ -59,12 +56,7 @@ const { titulo, modulos, intro, enlace, secciones } = Astro.props;
 				{modulos.map((m) => (
 					<li class="w-[82vw] shrink-0 sm:w-[48vw] lg:w-[30rem] pe-5">
 						<figure class="m-0">
-							<img
-								src={link(m.foto)}
-								alt=""
-								class="aspect-video w-full rounded-2xl object-cover"
-								loading="lazy"
-							/>
+							<Image src={link(m.foto)} alt="" class="aspect-video w-full rounded-2xl object-cover" loading="lazy" width={dimsForPublic(m.foto)?.width ?? 1920} height={dimsForPublic(m.foto)?.height ?? 1080} />
 							<figcaption class="mt-4 text-center text-sm font-medium leading-snug text-ink-strong">
 								{m.nombre}
 							</figcaption>

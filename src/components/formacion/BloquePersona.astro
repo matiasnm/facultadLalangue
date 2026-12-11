@@ -2,7 +2,9 @@
 import Avatar from '../Avatar.astro';
 import Boton from '../Boton.astro';
 import Rico from './Rico.astro';
+import { Image } from 'astro:assets';
 import { link } from '../../lib/link';
+import { dimsForPublic } from '../../lib/image-meta';
 
 interface Props {
 	nombre: string;
@@ -21,12 +23,7 @@ const { nombre, titulo, bio, foto, boton } = Astro.props;
 	}`}
 >
 	{foto ? (
-		<img
-			src={link(foto)}
-			alt={nombre}
-			class="mx-auto aspect-[4/5] w-[min(450px,100%)] shrink-0 rounded-2xl object-cover shadow-sm lg:mx-0"
-			loading="lazy"
-		/>
+		<Image src={link(foto)} alt={nombre} class="mx-auto aspect-[4/5] w-[min(450px,100%)] shrink-0 rounded-2xl object-cover shadow-sm lg:mx-0" loading="lazy" width={dimsForPublic(foto)?.width ?? 800} height={dimsForPublic(foto)?.height ?? 1000} />
 	) : (
 		<Avatar name={nombre} class="h-24 w-24 text-2xl" />
 	)}

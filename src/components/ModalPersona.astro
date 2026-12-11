@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { link } from '../lib/link';
+import { dimsForPublic } from '../lib/image-meta';
 
 const redes = [
     { key: 'facebook', label: 'Facebook' },
@@ -27,7 +29,7 @@ const redes = [
                     <a data-persona-red={key} hidden target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
                         {key === 'twitter' ? (
                             <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.8-8.9L.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L6.4 3.9H4.6L17.8 20Z" /></svg>
-                        ) : <img src={link(`/images/social/${key}.svg`)} width="28" height="28" alt="" aria-hidden="true" />}
+                        ) : <Image src={link(`/images/social/${key}.svg`)} width={28} height={28} alt="" aria-hidden="true" />}
                     </a>
                 ))}
             </nav>

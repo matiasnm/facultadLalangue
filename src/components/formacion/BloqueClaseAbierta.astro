@@ -1,7 +1,9 @@
 ---
 import Boton from '../Boton.astro';
 import Rico from './Rico.astro';
+import { Image } from 'astro:assets';
 import { link } from '../../lib/link';
+import { dimsForPublic } from '../../lib/image-meta';
 
 interface Props {
 	kicker: string;
@@ -32,12 +34,7 @@ const { kicker, titulo, descripcion, video, etiqueta, secciones } = Astro.props;
 				rel="noopener noreferrer"
 				class="group relative block w-full max-w-[560px] overflow-hidden rounded-2xl transition-transform duration-300 hover:scale-[1.02]"
 			>
-				<img
-					src={link(video.imagen)}
-					alt={video.alt ?? titulo}
-					class="aspect-video w-full object-cover"
-					loading="lazy"
-				/>
+				<Image src={link(video.imagen)} alt={video.alt ?? titulo} class="aspect-video w-full object-cover" loading="lazy" width={dimsForPublic(video.imagen)?.width ?? 1920} height={dimsForPublic(video.imagen)?.height ?? 1080} />
 			</a>
 			<Boton variant="compacto" href={link(video.href)} target="_blank" rel="noopener noreferrer">
 				<svg viewBox="0 0 24 24" fill="currentColor" class="size-4" aria-hidden="true">

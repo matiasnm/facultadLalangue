@@ -10,7 +10,9 @@
  * Usado por el bloque `carrusel-logos` (INSTITUCIONES-ASOCIADAS) y por los
  * dos carruseles de la sección `profesores` (universidades y medios).
  */
+import { Image } from 'astro:assets';
 import { link } from '../../lib/link';
+import { dimsForPublic } from '../../lib/image-meta';
 
 interface Props {
 	logos: { src: string; alt: string; href?: string }[];
@@ -39,10 +41,10 @@ const { logos, label, class: className } = Astro.props;
 				<li class="me-12 shrink-0">
 					{logo.href ? (
 						<a href={link(logo.href)} target="_blank" rel="noopener noreferrer">
-							<img src={link(logo.src)} alt={logo.alt} class="h-10 w-auto opacity-70 grayscale" loading="lazy" />
+							<Image src={link(logo.src)} alt={logo.alt} class="h-10 w-auto opacity-70 grayscale" loading="lazy" width={dimsForPublic(logo.src)?.width ?? 266} height={dimsForPublic(logo.src)?.height ?? 111} />
 						</a>
 					) : (
-						<img src={link(logo.src)} alt={logo.alt} class="h-10 w-auto opacity-70 grayscale" loading="lazy" />
+						<Image src={link(logo.src)} alt={logo.alt} class="h-10 w-auto opacity-70 grayscale" loading="lazy" width={dimsForPublic(logo.src)?.width ?? 266} height={dimsForPublic(logo.src)?.height ?? 111} />
 					)}
 				</li>
 			))}
@@ -53,10 +55,10 @@ const { logos, label, class: className } = Astro.props;
 				<li class="me-12 shrink-0">
 					{logo.href ? (
 						<a href={link(logo.href)} tabindex="-1" aria-hidden="true">
-							<img src={link(logo.src)} alt="" class="h-10 w-auto opacity-70 grayscale" loading="lazy" />
+							<Image src={link(logo.src)} alt="" class="h-10 w-auto opacity-70 grayscale" loading="lazy" width={dimsForPublic(logo.src)?.width ?? 266} height={dimsForPublic(logo.src)?.height ?? 111} />
 						</a>
 					) : (
-						<img src={link(logo.src)} alt="" class="h-10 w-auto opacity-70 grayscale" loading="lazy" />
+						<Image src={link(logo.src)} alt="" class="h-10 w-auto opacity-70 grayscale" loading="lazy" width={dimsForPublic(logo.src)?.width ?? 266} height={dimsForPublic(logo.src)?.height ?? 111} />
 					)}
 				</li>
 			))}

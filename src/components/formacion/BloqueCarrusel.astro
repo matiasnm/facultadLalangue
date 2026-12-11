@@ -2,7 +2,9 @@
 import Avatar from '../Avatar.astro';
 import Rico from './Rico.astro';
 import { siglasDe } from '../../lib/persona';
+import { Image } from 'astro:assets';
 import { link } from '../../lib/link';
+import { dimsForPublic } from '../../lib/image-meta';
 import type { BloqueCarruselItem } from '../../data/componentes';
 
 interface Props {
@@ -58,12 +60,7 @@ const { variante, titulo, kicker, intro, items, modal, id, secciones } = Astro.p
 									class="group flex h-full w-full flex-col gap-3 rounded-xl card p-4 text-left transition-colors hover:border-brand/50 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
 								>
 									{it.foto ? (
-										<img
-											src={link(it.foto)}
-											alt={it.titulo}
-											class="aspect-[4/5] w-full rounded-lg object-cover"
-											loading="lazy"
-										/>
+										<Image src={link(it.foto!)} alt={it.titulo} class="aspect-[4/5] w-full rounded-lg object-cover" loading="lazy" width={dimsForPublic(it.foto!)?.width ?? 800} height={dimsForPublic(it.foto!)?.height ?? 1000} />
 									) : (
 										<span class="flex justify-center">
 											<Avatar name={it.titulo} class="h-24 w-24 text-2xl" />
@@ -90,12 +87,7 @@ const { variante, titulo, kicker, intro, items, modal, id, secciones } = Astro.p
 							) : (
 								<figure class="m-0 flex h-full flex-col gap-3 rounded-xl card p-4">
 									{it.foto ? (
-										<img
-											src={link(it.foto)}
-											alt={it.titulo}
-											class="aspect-[4/5] w-full rounded-lg object-cover"
-											loading="lazy"
-										/>
+										<Image src={link(it.foto!)} alt={it.titulo} class="aspect-[4/5] w-full rounded-lg object-cover" loading="lazy" width={dimsForPublic(it.foto!)?.width ?? 800} height={dimsForPublic(it.foto!)?.height ?? 1000} />
 									) : (
 										<span class="flex justify-center">
 											<Avatar name={it.titulo} class="h-24 w-24 text-2xl" />

@@ -1,6 +1,8 @@
 ---
 import Rico from './Rico.astro';
+import { Image } from 'astro:assets';
 import { link } from '../../lib/link';
+import { dimsForPublic } from '../../lib/image-meta';
 
 interface Props {
 	items: {
@@ -24,12 +26,14 @@ const { items, columnas } = Astro.props;
 		t.imagen ? (
 			<li class="relative flex flex-col overflow-hidden rounded-2xl p-6 sm:p-8">
 				<span class="absolute inset-0 bg-brand" aria-hidden="true" />
-				<img
-					src={link(t.imagen)}
+				<Image
+					src={link(t.imagen!)}
 					alt=""
 					class="absolute inset-0 h-full w-full object-cover mix-blend-multiply"
 					style="opacity: 0.4"
 					loading="lazy"
+					width={dimsForPublic(t.imagen!)?.width ?? 1200}
+					height={dimsForPublic(t.imagen!)?.height ?? 900}
 				/>
 				<div class="relative flex flex-1 flex-col">
 					{t.titulo && (
@@ -57,12 +61,7 @@ const { items, columnas } = Astro.props;
 		) : (
 			<li class="flex flex-col overflow-hidden rounded-xl card">
 				{t.imagen && (
-					<img
-						src={link(t.imagen)}
-						alt={t.titulo ?? t.descripcion ?? ''}
-						class="h-40 w-full object-cover"
-						loading="lazy"
-					/>
+					<Image src={link(t.imagen)} alt={t.titulo ?? t.descripcion ?? ''} class="h-40 w-full object-cover" loading="lazy" width={dimsForPublic(t.imagen)?.width ?? 800} height={dimsForPublic(t.imagen)?.height ?? 500} />
 				)}
 				<div class="flex flex-1 flex-col p-5">
 					{t.titulo && (

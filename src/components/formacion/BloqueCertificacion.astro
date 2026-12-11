@@ -1,7 +1,9 @@
 ---
 import Boton from '../Boton.astro';
 import Rico from './Rico.astro';
+import { Image } from 'astro:assets';
 import { link } from '../../lib/link';
+import { dimsForPublic } from '../../lib/image-meta';
 
 interface Props {
 	titulo: string;
@@ -56,12 +58,7 @@ const { titulo, intro, puntos, foto, enlace, nota, notaDiploma, checkIcon, secci
 				)}
 			</div>
 			<figure class="m-0">
-				<img
-					src={link(foto)}
-					alt="Diploma de muestra"
-					class="w-full rounded-xl shadow-md"
-					loading="lazy"
-				/>
+				<Image src={link(foto)} alt="Diploma de muestra" class="w-full rounded-xl shadow-md" loading="lazy" width={dimsForPublic(foto)?.width ?? 1024} height={dimsForPublic(foto)?.height ?? 724} />
 				{notaDiploma && (
 					<figcaption class="mt-2 text-center text-xs text-muted">
 						{notaDiploma}
