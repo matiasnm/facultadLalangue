@@ -9,8 +9,7 @@
  * El render se define UNA VEZ en BloqueRender.astro.
  */
 import { carrusel, titulo, texto, lista } from './componentes';
-import type { BloqueCarrusel, BloquePagina } from './componentes';
-import { directores, docentes } from './docentes';
+import type { BloqueCarrusel, BloquePagina } from './componentes';
 import {
 	seccionMetodologia,
 	seccionModeloAcademico,

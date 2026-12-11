@@ -81,33 +81,12 @@ const CERTIFICACION_INTRO =
 
 export interface Formacion {
 	slug: string;
-	titulo: string;
-	categoria: string;
-	/** Subtítulo del hero (bajo el h1). */
-	descripcion: string;
 	/**
-	 * Párrafo(s) de introducción que vive(n) en el hero (bajo el subtítulo).
-	 * Puede ser un solo string (formaciones sin párrafos markdown) o un array
-	 * de párrafos (formaciones con formato **negrita**, *itálica*…). Si está
-	 * presente, el hero usa la variante de dos columnas (contenido 2/3 +
-	 * cards 1/3, insignias centradas) y la formación NO declara el grupo
-	 * "Tapa institucional" en `secciones`: la intro y las insignias se
-	 * renderizan una sola vez, en el hero.
+	 * Párrafo(s) de introducción del hero.
+	 * La metadata vive en `src/content/formaciones/*.md`.
 	 */
 	intro?: string | string[];
-	/** Badge opcional del encabezado (p. ej. "Nuevas Cohortes…"). */
-	kicker?: string;
-	duracion: string;
-	modalidad: string;
-	dirigidoA: string;
-	/** Imagen de portada (archivo en src/assets/images/formaciones). */
-	imagen: string;
-	/** Orden en listados/carruseles. */
-	peso?: number;
-	/**
-	 * Grupos (`seccion(...)`) que forman la página, en orden. Igual en todas
-	 * las formaciones: cada grupo se renderiza en su propio <section> apilado.
-	 */
+	/** Grupos (`seccion(...)`) que forman la página, en orden. */
 	secciones: SeccionPagina[];
 }
 
@@ -136,27 +115,8 @@ export const formaciones: Formacion[] = [
 	/* ------------------------------------------------------------------ */
 	{
 		slug: 'master-en-psicoanalisis',
-		titulo: 'Máster en Psicoanálisis Aplicado',
-		categoria: 'Máster',
-		kicker: 'Nuevas Cohortes 09/2026 | Becas del 60%',
-		descripcion: 'Para quienes comparten la pasión por un psicoanálisis actual.',
 		intro:
 			'Este Máster propone un recorrido formativo de 2 años para quienes desean profundizar su práctica psicoanalítica en diálogo con la época y asumir una posición ética frente al sufrimiento contemporáneo, articulando teoría, clínica y práctica aplicada.',
-		duracion: '2 años (72 semanas)',
-		modalidad: '100% online',
-		dirigidoA: 'Profesionales con formación previa en psicología, psicoterapia u otras disciplinas afines',
-		imagen: 'metapsicologia1-1024x576.webp',
-		peso: 6,
-		imagen: 'Psicopatologia1080-1024x576.webp',
-		peso: 5,
-		imagen: 'Parejas-1024x576.webp',
-		peso: 4,
-		imagen: 'SubjetividadDigital-1-1024x576.webp',
-		peso: 3,
-		imagen: 'diploPsicoterapia-1024x576.webp',
-		peso: 2,
-		imagen: 'Master1080-1024x576.webp',
-		peso: 1,
 		secciones: [
 			// 1. Metodología
 			// (La intro y las insignias institucionales viven en el hero: esta
@@ -348,19 +308,10 @@ export const formaciones: Formacion[] = [
 	/* ------------------------------------------------------------------ */
 	{
 		slug: 'psicoterapia-psicoanalitica',
-		titulo: 'Diplomatura en Psicoterapia Psicoanalítica',
-		categoria: 'Diplomatura',
-		kicker: 'Nuevas Cohortes 09/2026 | Becas del 60%',
-		descripcion:
-			'Para quienes desean aprender a acompañar desde una perspectiva psicoanalítica contemporánea.',
 		intro: [
 			'Este diplomado propone un recorrido formativo de 2 años orientado a quienes desean formarse en psicoterapia con enfoque psicoanalítico, articulando teoría, técnica y práctica clínica. El programa integra los fundamentos psicoanalíticos con herramientas contemporáneas para abordar los malestares psíquicos del siglo XXI.',
 			'A lo largo del recorrido se estudian los fundamentos del aparato psíquico, las estructuras clínicas, la infancia, la sexualidad, la intervención en crisis y el trabajo con entrevistas clínicas. La formación combina clases teóricas, espacios clínicos y supervisión, con el objetivo de desarrollar una práctica ética y rigurosa.',
 		],
-		duracion: '2 años (72 semanas)',
-		modalidad: '100% online',
-		dirigidoA:
-			'Profesionales y personas con interés en la práctica vocacional del acompañamiento',
 		secciones: [
 			// 1. Metodología y contadores
 			seccion(
@@ -545,19 +496,11 @@ export const formaciones: Formacion[] = [
 	/* ------------------------------------------------------------------ */
 	{
 		slug: 'subjetividad-digital',
-		titulo: 'Diplomatura Internacional en Subjetividad Digital',
-		categoria: 'Diplomatura',
-		descripcion:
-			'Comprende cómo las plataformas digitales, los algoritmos y las dinámicas de las redes sociales están transformando la subjetividad, el bienestar psicológico y las nuevas formas de sufrimiento en la vida online.',
 		intro: [
 			'Este diplomado anual propone comprender las **nuevas formas de sufrimiento vinculadas a entornos digitales**, incluyendo fenómenos como dependencia a redes sociales, ansiedad por exposición pública, violencia digital, daño algorítmico y transformaciones en la identidad online.',
 			'A lo largo del programa se analizan los efectos psicológicos de las plataformas digitales, el rol de los algoritmos en la producción de subjetividad y los desafíos que enfrentan profesionales de la salud mental, educación y comunicación para acompañar estos fenómenos contemporáneos.',
 			'El recorrido combina herramientas provenientes de la psicología contemporánea, la investigación en comportamiento digital y el análisis crítico de las tecnologías emergentes.',
 		],
-		duracion: '1 año (36 clases), con cursada express de 6 o 3 meses',
-		modalidad: '100% online',
-		dirigidoA:
-			'Profesionales y personas interesadas en el impacto psicológico de la cultura digital',
 		secciones: [
 			// 1. Metodología y contadores
 			seccion(
@@ -725,17 +668,10 @@ export const formaciones: Formacion[] = [
 	/* ------------------------------------------------------------------ */
 	{
 		slug: 'clinica-de-parejas',
-		titulo: 'Diplomatura en Clínica de Parejas y Erotismo Relacional',
-		categoria: 'Diplomatura',
-		descripcion:
-			'Las relaciones de pareja siempre aparecen: en los conflictos, en los síntomas, en la historia. Formate con herramientas contemporáneas para una integración clínica aplicable.',
 		intro: [
 			'En un contexto marcado por transformaciones culturales, cambios en los modelos de pareja y ampliación de los discursos sobre el deseo, el amor y la sexualidad, la **Diplomatura en Clínica de Parejas y Erotismo Relacional** analiza críticamente los nuevos desafíos clínicos y propone una formación rigurosa y actualizada orientada a profesionales interesados en profundizar su abordaje terapéutico de los vínculos sexoafectivos contemporáneos.',
 			'La propuesta articula teoría y práctica clínica para ofrecer herramientas terapéuticas eficaces, éticas y contextualizadas, abordando las mutaciones del lazo vincular, del erotismo y de la subjetividad contemporánea en diálogo con cuatro corrientes psicoterapéuticas: psicoanálisis, enfoque sistémico, terapia cognitivo-conductual e integrativa, favoreciendo una mirada plural e inclusiva para intervenir en las complejas configuraciones relacionales actuales.',
 		],
-		duracion: '1 año, con cursada express de 6 o 3 meses',
-		modalidad: '100% online',
-		dirigidoA: 'Psicólogos, terapeutas y profesionales del campo de la salud mental',
 		secciones: [
 			// 1. Metodología y contadores
 			seccion(
@@ -933,18 +869,10 @@ export const formaciones: Formacion[] = [
 	/* ------------------------------------------------------------------ */
 	{
 		slug: 'psicopatologia-infanto-juvenil',
-		titulo: 'Diplomatura en Psicopatología Infanto-Juvenil',
-		categoria: 'Diplomatura',
-		descripcion:
-			'Para quienes deseen especializarse en psicopatología y clínica infantojuvenil desde una perspectiva psicoanalítica contemporánea, articulada con un enfoque interdisciplinario y ético.',
 		intro: [
 			'El **psiquismo en niños, niñas y adolescentes** está en plena constitución, por lo que los síntomas deben leerse en relación con dimensiones estructurales, evolutivas y socioculturales, evitando trasladar categorías propias de la clínica adulta y toda patologización, para una intervención situada y respetuosa.',
 			'Este diplomado propone un abordaje especializado de la Psicopatología Infanto-Juvenil desde una perspectiva psicoanalítica contemporánea, interdisciplinaria y ética. A lo largo del recorrido se analizan diversas presentaciones clínicas (como depresiones, fobias, trastornos psicosomáticos, TDA, TEA y diversas patologías) integrando diagnóstico, abordaje clínico y trabajo con familias e instituciones.',
 		],
-		duracion: '1 año (36 clases obligatorias + optativas)',
-		modalidad: '100% online',
-		dirigidoA:
-			'Profesionales del campo de la salud mental, la educación y el acompañamiento de infancias y adolescencias',
 		secciones: [
 			// 1. Clase abierta — c('CLASE-ABIERTA') (Doc §36). Es la única formación
 			// cuya landing en vivo tiene el bloque "Vive la experiencia: Clase abierta
@@ -1159,17 +1087,10 @@ export const formaciones: Formacion[] = [
 	/* ------------------------------------------------------------------ */
 	{
 		slug: 'metapsicologia',
-		titulo: 'Diplomatura en Metapsicología: Introducción a la lógica psicoanalítica',
-		categoria: 'Diplomatura',
-		descripcion:
-			'Para quienes desean aprender a acompañar desde una perspectiva psicoanalítica contemporánea.',
 		intro: [
 			'Este diplomado propone un recorrido formativo de 1 año, con posibilidad de cursada express en 6 o 3 meses, orientado a quienes desean formarse en las **bases de la teoría psicoanalítica** articulada con técnica y práctica clínica. El programa integra los fundamentos psicoanalíticos con herramientas contemporáneas para abordar los malestares psíquicos del siglo XXI.',
 			'A lo largo del recorrido se estudian los **fundamentos del aparato psíquico**, las estructuras clínicas, la sexualidad, la intervención y las diversas voces del psicoanálisis. La formación combina clases teóricas, espacios clínicos y supervisión, con el objetivo de desarrollar una práctica ética y rigurosa.',
 		],
-		duracion: '1 año, con cursada express de 6 o 3 meses',
-		modalidad: '100% online',
-		dirigidoA: 'Profesionales de la salud, educación o acompañamiento',
 		secciones: [
 			// 1. Metodología y contadores
 			seccion(
