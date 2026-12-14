@@ -17,6 +17,9 @@ export default defineConfig({
   site: 'https://matiasnm.github.io',
   // En GitHub Pages el sitio vive en una sub-ruta (/facultadLalangue/).
   base,
+  image: {
+    domains: ['i.ytimg.com', 'img.youtube.com'],
+  },
   vite: {
     plugins: [tailwindcss()]
   }

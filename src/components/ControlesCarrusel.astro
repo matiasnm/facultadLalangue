@@ -1,0 +1,44 @@
+---
+import IconoChevron from './IconoChevron.astro';
+
+interface Props {
+	attrAnterior: string;
+	attrSiguiente: string;
+	etiquetaAnterior: string;
+	etiquetaSiguiente: string;
+	textoAnterior?: string;
+	textoSiguiente?: string;
+	textoClase?: string;
+	deshabilitado?: boolean;
+}
+
+const {
+	attrAnterior,
+	attrSiguiente,
+	etiquetaAnterior,
+	etiquetaSiguiente,
+	textoAnterior = 'Anterior',
+	textoSiguiente = 'Siguiente',
+	textoClase = '',
+	deshabilitado = false,
+} = Astro.props;
+---
+
+<button
+	type="button"
+	{...{ [attrAnterior]: '' }}
+	aria-label={etiquetaAnterior}
+	class="nav-carrusel focus-visible:focus-anillo sin-movimiento"
+	disabled={deshabilitado}
+>
+	<IconoChevron class="size-4 rotate-90" /><span class={textoClase}>{textoAnterior}</span>
+</button>
+<button
+	type="button"
+	{...{ [attrSiguiente]: '' }}
+	aria-label={etiquetaSiguiente}
+	class="nav-carrusel focus-visible:focus-anillo sin-movimiento"
+	disabled={deshabilitado}
+>
+	<span class={textoClase}>{textoSiguiente}</span><IconoChevron class="size-4 -rotate-90" />
+</button>

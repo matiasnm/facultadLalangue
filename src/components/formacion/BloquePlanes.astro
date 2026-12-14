@@ -1,0 +1,54 @@
+---
+import Boton from '../Boton.astro';
+import { link } from '../../lib/link';
+import type { BloquePlanPago } from '../../data/componentes';
+
+interface Props {
+	titulo: string;
+	fondo: string;
+	planes: BloquePlanPago[];
+	id?: string;
+	secciones: boolean;
+}
+
+const { titulo, fondo, planes, id, secciones } = Astro.props;
+---
+
+<section
+	id={id ?? undefined}
+	class={`scroll-mt-24 overflow-hidden bg-night bg-cover bg-center py-16 sm:py-20${secciones ? '' : ' full-bleed'}`}
+	style={`background-image: linear-gradient(color-mix(in srgb, var(--color-brand-dark) 85%, transparent), color-mix(in srgb, var(--color-brand-dark) 85%, transparent)), url('${link(fondo)}')`}
+	aria-label={titulo}
+>
+	<div class="contenedor">
+		<h2 class="text-center text-white">{titulo}</h2>
+		<ul class="mt-10 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-3">
+			{planes.map((p) => (
+				<li class="flex flex-col rounded-2xl bg-white p-7 text-center">
+					<h3 class="font-display text-xl font-bold uppercase tracking-wide text-ink-strong">{p.titulo}</h3>
+					<div class="mt-4">
+						{p.original && <s class="block text-sm font-semibold text-ink/40">{p.original}</s>}
+						<p class="mb-0 font-display text-5xl font-bold leading-none text-brand">
+							<span aria-hidden="true">{p.moneda ?? '€'}</span>{p.precio}
+						</p>
+						<span class="mt-1 block font-serif text-xs font-medium uppercase tracking-widest text-muted">{p.periodo}</span>
+					</div>
+					<ul class="mt-5 flex-1 list-none divide-y divide-divider/40 p-0 text-sm text-ink/80">
+						{p.features.map((f) => (
+							<li class="py-2.5">{f}</li>
+						))}
+					</ul>
+					<Boton
+						variant="primario"
+						flex
+						clase="mt-6 self-center"
+						href={link(p.href)}
+						{...(p.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+					>
+						Inscribirme
+					</Boton>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>

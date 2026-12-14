@@ -8,11 +8,7 @@
  * en BloqueRender.
  */
 import Layout from '../layouts/Layout.astro';
-import { bibliotecaSecciones } from '../data/biblioteca';
-import BloqueRender from '../components/formacion/BloqueRender.astro';
-import ComponenteComun from '../components/formacion/ComponenteComun.astro';
 import VolverInicio from '../components/VolverInicio.astro';
-import EncabezadoPagina from '../components/EncabezadoPagina.astro';
 import GruposEstudioV1 from '../components/blocks/grupos-estudio-v1.astro';
 import ArticulosInvestigacionesv1 from '../components/blocks/ArticulosInvestigacionesv1.astro';
 import FeaturedEbooksv1 from '../components/blocks/FeaturedEbooksv1.astro';
@@ -20,6 +16,7 @@ import FeaturedEbooksv1 from '../components/blocks/FeaturedEbooksv1.astro';
 
 <Layout title="Nuestra Biblioteca — Facultad Internacional de Psicología y Psicoanálisis Lalangue">
 	<main class="contenedor flex-1 py-12">
+		<h1 class="sr-only">Nuestra biblioteca</h1>
 		<!-- Volver al inicio -->
 		<VolverInicio />
 

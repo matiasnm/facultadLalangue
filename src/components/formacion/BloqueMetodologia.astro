@@ -1,0 +1,59 @@
+---
+import Lema from './Lema.astro';
+import type { IconoMetodologia } from '../../data/componentes';
+
+interface Props {
+	titulo: string;
+	lema: string[];
+	puntos: { icono: IconoMetodologia; texto: string }[];
+	iconos: Record<IconoMetodologia, string>;
+	secciones: boolean;
+}
+
+const { titulo, lema, puntos, iconos, secciones } = Astro.props;
+---
+
+<div class={secciones ? '' : 'mt-14'}>
+	<h2>{titulo}</h2>
+	<div class="mt-8 grid items-center gap-10 md:grid-cols-2 md:gap-14">
+		<Lema lema={lema} />
+		<div
+			class="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl bg-ink/[0.06]"
+			role="img"
+			aria-label="Video de la modalidad de cursada — próximamente"
+		>
+			<span class="flex flex-col items-center gap-3 text-ink/40">
+				<span class="flex size-14 items-center justify-center rounded-full bg-white text-brand">
+					<svg viewBox="0 0 24 24" fill="currentColor" class="ml-0.5 size-5" aria-hidden="true">
+						<path d="M8 5.5v13l11-6.5z" />
+					</svg>
+				</span>
+				<span class="text-sm">Video — próximamente</span>
+			</span>
+		</div>
+	</div>
+	<div class="mt-8 rounded-2xl bg-ink/[0.05] px-6 py-8 sm:px-10">
+		<div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-3">
+			{puntos.map((p) => (
+				<div class="flex flex-col items-center gap-3 text-center">
+					<span
+						class="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-brand"
+						aria-hidden="true"
+					>
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="size-6"
+							set:html={iconos[p.icono]}
+						></svg>
+					</span>
+					<p class="mb-0 text-sm leading-snug text-ink">{p.texto}</p>
+				</div>
+			))}
+		</div>
+	</div>
+</div>

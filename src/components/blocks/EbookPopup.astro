@@ -1,5 +1,6 @@
 ---
 import EbookFlipbook from './EbookFlipbook.astro';
+import Boton from '../Boton.astro';
 ---
 
 <dialog class="ebook-popup" aria-labelledby="ebook-popup-title">
@@ -10,7 +11,7 @@ import EbookFlipbook from './EbookFlipbook.astro';
   <EbookFlipbook title="ebook" />
   <section class="ebook-cta rounded-xl border border-divider bg-surface px-6 py-8 text-center sm:px-10" aria-label="Recibe el PDF por email">
     <p>Deja un comentario en la pagina del ebook en facultadlalague.com y te enviaremos el pdf a tu email.</p>
-    <a class="inline-block rounded-md bg-brand px-8 py-3 font-display text-base font-semibold uppercase tracking-wide text-white transition-colors hover:bg-brand-dark hover:text-white hover:no-underline" href="https://facultadlalague.com" target="_blank" rel="noopener noreferrer">Click aquí</a>
+    <Boton variant="primario" href="https://facultadlalague.com" target="_blank" rel="noopener noreferrer">Click aquí</Boton>
   </section>
 </dialog>
 

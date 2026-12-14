@@ -1,0 +1,38 @@
+---
+import Contador from './Contador.astro';
+import Boton from '../Boton.astro';
+import { link } from '../../lib/link';
+
+interface Props {
+	titulo: string;
+	valor: string;
+	nota: string;
+	cierre?: { encabezado: string; texto: string; accion: { etiqueta: string; href: string } };
+	secciones: boolean;
+}
+
+const { titulo, valor, nota, cierre, secciones } = Astro.props;
+---
+
+<div class="mt-6 rounded-2xl border border-dashed border-accent/50 bg-accent/5 p-6 text-center">
+	<p class="text-xs font-semibold uppercase tracking-widest text-muted">{titulo}</p>
+	<p class="mt-1 font-display text-4xl font-semibold text-brand">
+		<Contador valor={valor} delimiter="." />
+	</p>
+	{secciones && cierre ? (
+		<>
+			<h2 class="mt-8">{cierre.encabezado}</h2>
+			<p class="mt-3 text-lg font-medium text-ink-strong">{cierre.texto}</p>
+			<Boton
+				variant="primario"
+				clase="mt-6"
+				href={link(cierre.accion.href)}
+				{...(/^https?:\/\//.test(cierre.accion.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+			>
+				{cierre.accion.etiqueta}
+			</Boton>
+		</>
+	) : (
+		<p class="mt-2 text-sm text-ink/70">{nota}</p>
+	)}
+</div>

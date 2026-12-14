@@ -1,0 +1,98 @@
+---
+import Boton from '../Boton.astro';
+import Rico from './Rico.astro';
+import { Image } from 'astro:assets';
+import { link } from '../../lib/link';
+import { dimsForPublic } from '../../lib/image-meta';
+
+interface Props {
+	titulo: string;
+	modulos: { foto: string; nombre: string }[];
+	intro?: string;
+	enlace?: { etiqueta: string; href: string };
+	secciones: boolean;
+}
+
+const { titulo, modulos, intro, enlace, secciones } = Astro.props;
+---
+
+<section
+	class={`scroll-mt-24 bg-surface py-16 sm:py-20${secciones ? '' : ' full-bleed mt-14'}`}
+	id="modulos-clases"
+	aria-label={titulo}
+>
+	<div class="contenedor">
+		<h2 class="text-center">{titulo}</h2>
+		{intro && (
+			<Rico
+				texto={intro}
+				class="mx-auto mt-4 max-w-2xl text-center text-content leading-relaxed text-ink/85"
+			/>
+		)}
+	</div>
+	<div class="relative mt-10 overflow-hidden" role="region" aria-label={`${titulo} — carrusel automático`}>
+		<div
+			class="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-surface to-transparent"
+			aria-hidden="true"
+		></div>
+		<div
+			class="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-surface to-transparent"
+			aria-hidden="true"
+		></div>
+		<div class="modulos-marquee-track flex w-max">
+			<ul class="flex list-none items-stretch p-0">
+				{modulos.map((m) => (
+					<li class="w-[82vw] shrink-0 sm:w-[48vw] lg:w-[30rem] pe-5">
+						<figure class="m-0">
+							<Image src={link(m.foto)} alt={m.nombre} class="aspect-video w-full rounded-2xl object-cover" loading="lazy" width={dimsForPublic(m.foto)?.width ?? 1920} height={dimsForPublic(m.foto)?.height ?? 1080} />
+							<figcaption class="mt-4 text-center text-sm font-medium leading-snug text-ink-strong">
+								{m.nombre}
+							</figcaption>
+						</figure>
+					</li>
+				))}
+			</ul>
+			<ul class="flex list-none items-stretch p-0" aria-hidden="true">
+				{modulos.map((m) => (
+					<li class="w-[82vw] shrink-0 sm:w-[48vw] lg:w-[30rem] pe-5">
+						<figure class="m-0">
+							<Image src={link(m.foto)} alt="" class="aspect-video w-full rounded-2xl object-cover" loading="lazy" width={dimsForPublic(m.foto)?.width ?? 1920} height={dimsForPublic(m.foto)?.height ?? 1080} />
+							<figcaption class="mt-4 text-center text-sm font-medium leading-snug text-ink-strong">
+								{m.nombre}
+							</figcaption>
+						</figure>
+					</li>
+				))}
+			</ul>
+		</div>
+	</div>
+	{enlace && (
+		<div class="contenedor">
+			<p class="mb-0 mt-12 text-center">
+				<Boton variant="primario" flex href={link(enlace.href)}>
+					{enlace.etiqueta}
+				</Boton>
+			</p>
+		</div>
+	)}
+</section>
+
+<style>
+	.modulos-marquee-track {
+		animation: modulos-marquee-scroll 28s linear infinite;
+	}
+	.modulos-marquee-track:hover,
+	.modulos-marquee-track:focus-within {
+		animation-play-state: paused;
+	}
+	@keyframes modulos-marquee-scroll {
+		to {
+			transform: translateX(-50%);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.modulos-marquee-track {
+			animation: none;
+		}
+	}
+</style>

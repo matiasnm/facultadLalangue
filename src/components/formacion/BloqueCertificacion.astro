@@ -1,0 +1,70 @@
+---
+import Boton from '../Boton.astro';
+import Rico from './Rico.astro';
+import { Image } from 'astro:assets';
+import { link } from '../../lib/link';
+import { dimsForPublic } from '../../lib/image-meta';
+
+interface Props {
+	titulo: string;
+	intro: string;
+	puntos: string[];
+	foto: string;
+	enlace?: { etiqueta: string; href: string };
+	nota?: string;
+	notaDiploma?: string;
+	checkIcon: string;
+	secciones: boolean;
+}
+
+const { titulo, intro, puntos, foto, enlace, nota, notaDiploma, checkIcon, secciones } =
+	Astro.props;
+---
+
+<section
+	class={`scroll-mt-24${secciones ? ' py-14 sm:py-16' : ' bg-surface py-16 sm:py-20 full-bleed mt-14'}`}
+	id="certificacion"
+	aria-label={titulo}
+>
+	<div class="contenedor">
+		<div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+			<div>
+				<h2>{titulo}</h2>
+				<Rico texto={intro} class="mt-4 text-content leading-relaxed text-ink/85" />
+				<ul class="mt-6 flex list-none flex-col gap-3 p-0">
+					{puntos.map((punto) => (
+						<li class="flex items-start gap-3 text-content leading-snug text-ink">
+							<span set:html={checkIcon} />
+							<span>{punto}</span>
+						</li>
+					))}
+				</ul>
+				{nota && (
+					<p class="mb-0 mt-4 text-xs leading-relaxed text-muted">
+						{nota}
+					</p>
+				)}
+				{enlace && (
+					<Boton
+						variant="primario"
+						flex
+						clase="mt-8"
+						href={link(enlace.href)}
+						target="_blank"
+						rel="noopener"
+					>
+						{enlace.etiqueta}
+					</Boton>
+				)}
+			</div>
+			<figure class="m-0">
+				<Image src={link(foto)} alt="Diploma de muestra" class="w-full rounded-xl shadow-md" loading="lazy" width={dimsForPublic(foto)?.width ?? 1024} height={dimsForPublic(foto)?.height ?? 724} />
+				{notaDiploma && (
+					<figcaption class="mt-2 text-center text-xs text-muted">
+						{notaDiploma}
+					</figcaption>
+				)}
+			</figure>
+		</div>
+	</div>
+</section>

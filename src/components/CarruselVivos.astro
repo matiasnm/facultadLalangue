@@ -14,6 +14,8 @@
  * prefers-reduced-motion. En build se traen los videos con getVivos()
  * (src/lib/youtube.ts); sin API key se muestran datos mock.
  */
+import { Image } from 'astro:assets';
+import EncabezadoSeccion from './EncabezadoSeccion.astro';
 import { getVivos } from '../lib/youtube';
 
 const { videos, esMock } = await getVivos();
@@ -33,10 +35,7 @@ const copias = [0, 1, 2] as const;
 	<div class="contenedor">
 		<div class="flex flex-wrap items-end justify-between gap-4">
 			<div>
-				<p class="text-xs font-semibold uppercase tracking-widest text-accent">YouTube</p>
-				<h2 id="vivos-titulo" class="mt-2 text-2xl font-semibold sm:text-3xl">
-					Últimos videos
-				</h2>
+				<EncabezadoSeccion eyebrow="YouTube" titulo="Últimos videos" id="vivos-titulo" />
 			</div>
 			<p class="text-sm text-muted">
 				{esMock ? 'Contenido de ejemplo' : 'Vivos y novedades del canal @facultadlalangue'}
@@ -67,12 +66,7 @@ const copias = [0, 1, 2] as const;
 							>
 								<div class="relative aspect-video w-full overflow-hidden bg-surface">
 									{v.thumbnail ? (
-										<img
-											src={v.thumbnail}
-											alt=""
-											loading={copia === 1 && i < 2 ? 'eager' : 'lazy'}
-											class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-										/>
+										<Image src={v.thumbnail} alt="" loading={copia === 1 && i < 2 ? 'eager' : 'lazy'} class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" width={480} height={270} />
 									) : (
 										<div class="flex h-full w-full items-center justify-center text-muted">
 											<span class="font-display text-xs uppercase tracking-wide">Video</span>
@@ -90,7 +84,7 @@ const copias = [0, 1, 2] as const;
 									</span>
 								</div>
 								<div class="p-4">
-									<p class="line-clamp-2 text-[0.9375rem] font-medium leading-snug text-ink-strong">
+									<p class="line-clamp-2 text-content font-medium leading-snug text-ink-strong">
 										{v.title}
 									</p>
 									<p class="mt-1.5 text-xs uppercase tracking-wide text-muted">
@@ -108,15 +102,15 @@ const copias = [0, 1, 2] as const;
 
 	<!-- Puntitos: uno por video; indica el activo y permite saltar a él. -->
 	<div class="contenedor mt-5 flex justify-center">
-		<div class="flex items-center gap-2" role="tablist" aria-label="Elegir video">
+		<div class="flex items-center gap-2" aria-label="Elegir video">
 			{
 				videos.map((v, i) => (
 					<button
 						type="button"
 						data-dot
 						data-index={i}
-						role="tab"
 						aria-label={`Ir al video ${i + 1}: ${v.title}`}
+						aria-current={i === 0 ? 'true' : undefined}
 						class="size-2.5 rounded-full bg-divider transition-colors hover:bg-accent"
 					/>
 				))
@@ -144,93 +138,5 @@ const copias = [0, 1, 2] as const;
 </style>
 
 <script>
-	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-	const raiz = document.querySelector<HTMLElement>('[data-carrusel-vivos]');
-	if (raiz) {
-		const track = raiz.querySelector<HTMLElement>('[data-track]');
-		const dots = Array.from(raiz.querySelectorAll<HTMLButtonElement>('[data-dot]'));
-		const cards = track ? Array.from(track.querySelectorAll<HTMLElement>('[data-card]')) : [];
-
-		if (track && cards.length > 0) {
-			const n = cards.length / 3; // cantidad real de videos
-			let indice = n; // arranca en la primera card de la copia central
-
-			// Centra la card `i` sin animación (para el salto invisible).
-			const centrarInstante = (i: number) => {
-				const card = cards[i];
-				if (!card) return;
-				track.scrollLeft = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
-			};
-
-			const centrar = (i: number) => {
-				const card = cards[i];
-				if (!card) return;
-				const objetivo = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
-				track.scrollTo({ left: Math.max(0, objetivo), behavior: 'smooth' });
-			};
-
-			// Pinta el puntito activo (índice dentro de la lista real).
-			const pintarDots = () => {
-				const activo = ((indice % n) + n) % n;
-				dots.forEach((d, i) => {
-					const on = i === activo;
-					d.classList.toggle('bg-brand', on);
-					d.classList.toggle('bg-divider', !on);
-					d.setAttribute('aria-selected', String(on));
-				});
-			};
-
-			// Normaliza el índice a la copia central cuando se cruza un extremo.
-			const normalizar = () => {
-				if (indice >= 2 * n) {
-					indice -= n;
-					centrarInstante(indice);
-				} else if (indice < n) {
-					indice += n;
-					centrarInstante(indice);
-				}
-				pintarDots();
-			};
-
-			const ir = (dir: number) => {
-				indice += dir;
-				centrar(indice);
-				pintarDots();
-				// Deja terminar la animación antes de reubicar si cruzó el borde.
-				window.setTimeout(normalizar, 450);
-			};
-
-			// Click en un puntito: salta a ese video (dentro de la copia central
-			// más cercana al índice actual).
-			dots.forEach((d) =>
-				d.addEventListener('click', () => {
-					const destino = Number(d.dataset.index);
-					indice = n + destino;
-					centrar(indice);
-					pintarDots();
-					window.setTimeout(normalizar, 450);
-				}),
-			);
-
-			let timer = 0;
-			const stop = () => window.clearInterval(timer);
-			const start = () => {
-				stop();
-				if (reduceMotion) return;
-				timer = window.setInterval(() => ir(1), 4000);
-			};
-			raiz.addEventListener('mouseenter', stop);
-			raiz.addEventListener('mouseleave', start);
-			raiz.addEventListener('focusin', stop);
-			raiz.addEventListener('focusout', start);
-
-			// Estado inicial: primera card real centrada, sin animación.
-			requestAnimationFrame(() => {
-				centrarInstante(indice);
-				pintarDots();
-				start();
-			});
-		}
-	}
+	import '../scripts/carrusel-vivos';
 </script>

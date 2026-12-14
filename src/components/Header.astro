@@ -100,7 +100,7 @@ const navItems: NavItem[] = [
 							<li class="relative group">
 								<a
 									href={link(item.href)}
-									class={`flex items-center gap-1 py-2 font-display text-[15px] font-normal uppercase tracking-wide transition-colors group-hover:text-accent hover:no-underline ${fg}`}
+									class={`flex items-center gap-1 py-2 font-display text-menu font-normal uppercase tracking-wide transition-colors group-hover:text-accent hover:no-underline ${fg}`}
 								>
 									{item.label}
 									<span><IconoChevron stroke={2.5} class="size-[13.125px]" /></span>
@@ -113,7 +113,7 @@ const navItems: NavItem[] = [
 											<li>
 											<a
 												href={link(child.href)}
-												class="block px-4 py-2 font-display text-[15px] font-normal uppercase tracking-wide text-night transition-colors hover:bg-brand/5 hover:text-accent hover:no-underline"
+												class="block px-4 py-2 font-display text-menu font-normal uppercase tracking-wide text-night transition-colors hover:bg-brand/5 hover:text-accent hover:no-underline"
 											>
 													{child.label}
 												</a>
@@ -127,7 +127,7 @@ const navItems: NavItem[] = [
 								<a
 									href={link(item.href)}
 									{...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-									class={`block py-2 font-display text-[15px] font-normal uppercase tracking-wide transition-colors hover:text-accent hover:no-underline ${fg}`}
+									class={`block py-2 font-display text-menu font-normal uppercase tracking-wide transition-colors hover:text-accent hover:no-underline ${fg}`}
 								>
 									{item.label}
 								</a>
@@ -176,7 +176,7 @@ const navItems: NavItem[] = [
 						<li>
 							<details class="group">
 								<summary
-									class="flex cursor-pointer list-none items-center justify-between py-3 font-display text-[15px] font-normal uppercase tracking-wide text-night transition-colors [&::-webkit-details-marker]:hidden"
+									class="flex cursor-pointer list-none items-center justify-between py-3 font-display text-menu font-normal uppercase tracking-wide text-night transition-colors [&::-webkit-details-marker]:hidden"
 								>
 									{item.label}
 									<span class="text-accent transition-transform group-open:rotate-180">
@@ -189,7 +189,7 @@ const navItems: NavItem[] = [
 											<li>
 												<a
 													href={link(child.href)}
-													class="block py-2 font-display text-[15px] font-normal uppercase tracking-wide text-night/80 transition-colors hover:text-accent hover:no-underline"
+													class="block py-2 font-display text-menu font-normal uppercase tracking-wide text-night/80 transition-colors hover:text-accent hover:no-underline"
 												>
 													{child.label}
 												</a>
@@ -204,7 +204,7 @@ const navItems: NavItem[] = [
 							<a
 								href={link(item.href)}
 								{...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-								class="block py-3 font-display text-[15px] font-normal uppercase tracking-wide text-night transition-colors hover:text-accent hover:no-underline"
+								class="block py-3 font-display text-menu font-normal uppercase tracking-wide text-night transition-colors hover:text-accent hover:no-underline"
 							>
 								{item.label}
 							</a>
@@ -217,22 +217,5 @@ const navItems: NavItem[] = [
 </header>
 
 <script>
-	const toggle = document.getElementById('menu-toggle');
-	const panel = document.getElementById('mobile-menu');
-
-	toggle.addEventListener('click', () => {
-		const isOpen = panel.classList.toggle('hidden');
-		toggle.setAttribute('aria-expanded', String(!isOpen));
-		toggle.setAttribute('aria-label', isOpen ? 'Abrir menú' : 'Cerrar menú');
-	});
-
-	// Modo overlay (home): transparente sobre el hero, fondo blanco al scrollear.
-	const overlayHeader = document.querySelector<HTMLElement>('header.header-overlay');
-	if (overlayHeader) {
-		const updateOverlay = () => {
-			overlayHeader.classList.toggle('is-scrolled', window.scrollY > 8);
-		};
-		updateOverlay();
-		window.addEventListener('scroll', updateOverlay, { passive: true });
-	}
+	import '../scripts/header-menu';
 </script>

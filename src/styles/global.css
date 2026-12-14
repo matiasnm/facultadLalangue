@@ -36,6 +36,7 @@
   --color-azul-petroleo: #2f4858; /* azul petróleo — escala principal */
   --color-night: #191716; /* negro cálido — texto sobre superficies claras */
   --header-h: 6.25rem; /* altura del header — 100px con base de 16px */
+  --gutter: 1rem; /* gutter lateral del contenedor — 16 → 24 → 32px */
 
   /* Tipografías de Google Fonts */
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif; /* p, span, texto general */
@@ -46,6 +47,9 @@
 
   /* Letra chica — 10px, el tamaño que deja <small>. */
   --text-xxs: 0.625rem;
+  /* Medidas nominales: menú (15px) y texto de contenido (15px). */
+  --text-menu: 0.9375rem;
+  --text-content: 0.9375rem;
 }
 
 @layer base {
@@ -130,12 +134,12 @@
      explícitamente en 15px (ver escala tipográfica abajo). */
   /* ─── Escala tipográfica del sitio (fuente única de verdad) ─────────────
      Medidas de CONTENIDO (párrafos, descripciones de tarjetas, blockquotes):
-       - texto corrido ............ 0.9375rem (15px)  — text-[0.9375rem]
+        - texto corrido ............ 0.9375rem (15px)  — text-content
        - lead / cierre ............ 1.125rem  (18px)  — text-lg
      Medidas de UI (navegación, footer, kickers, chips, metas de tarjeta):
        - auxiliar ................. 0.875rem  (14px)  — text-sm (heredado del body)
        - micro / kickers .......... 0.75rem   (12px)  — text-xs
-     La home y las páginas de formación usan SIEMPRE text-[0.9375rem] para el
+      La home y las páginas de formación usan SIEMPRE text-content para el
      texto de contenido (no el 14px del body), así ambas se ven iguales. */
   body {
     margin: 0;
@@ -318,7 +322,7 @@
 
   ::selection {
     background-color: var(--color-brand);
-    color: #fff;
+    color: var(--color-background);
   }
 }
 
@@ -331,42 +335,30 @@
      alineados a lo largo de todo el sitio. La medida de lectura (líneas de
      65–75 caracteres) se resuelve DENTRO con max-w-2xl/3xl, no achicando el
      contenedor de la página. */
-  .contenedor {
+  .contenedor,
+  .contenedor-lectura {
     margin-inline: auto;
     width: 100%;
+    padding-inline: var(--gutter);
+  }
+  .contenedor {
     max-width: 72rem; /* 1152px */
-    padding-inline: 1rem; /* 16px */
-  }
-  @media (min-width: 40rem) {
-    /* 640px → equivale a sm:px-6 */
-    .contenedor {
-      padding-inline: 1.5rem; /* 24px */
-    }
-  }
-  @media (min-width: 64rem) {
-    /* 1024px → equivale a lg:px-8 */
-    .contenedor {
-      padding-inline: 2rem; /* 32px */
-    }
   }
 
   /* Variante de lectura: ancho máximo 48rem (768px, = Tailwind max-w-3xl).
      Excepción deliberada del ancho general del sitio, para páginas de
      prosa/legales (aviso legal, términos, privacidad). */
   .contenedor-lectura {
-    margin-inline: auto;
-    width: 100%;
     max-width: 48rem; /* 768px */
-    padding-inline: 1rem; /* 16px */
   }
   @media (min-width: 40rem) {
-    .contenedor-lectura {
-      padding-inline: 1.5rem; /* 24px */
+    :root {
+      --gutter: 1.5rem; /* 24px */
     }
   }
   @media (min-width: 64rem) {
-    .contenedor-lectura {
-      padding-inline: 2rem; /* 32px */
+    :root {
+      --gutter: 2rem; /* 32px */
     }
   }
 }
@@ -446,4 +438,46 @@
   left: 50%;
   margin-left: -50vw;
   width: 100vw;
+}
+
+@utility focus-anillo {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 4px;
+}
+
+@utility sin-movimiento {
+  @media (prefers-reduced-motion: reduce) {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@utility nav-carrusel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-brand-dark) 17%, transparent);
+  border-radius: 999px;
+  color: var(--color-brand-dark);
+  background: transparent;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+
+  &:hover:not(:disabled) {
+    background: var(--color-brand-dark);
+    color: white;
+  }
+  &:disabled {
+    opacity: .3;
+    cursor: default;
+  }
+  @media (max-width: 43.75rem) {
+    padding: 0.625rem;
+  }
 }

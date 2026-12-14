@@ -1,0 +1,51 @@
+---
+import Rico from './Rico.astro';
+import { link } from '../../lib/link';
+
+interface Props {
+	titulo?: string;
+	id?: string;
+	filas: { region: string; pct: string }[];
+	frases: string[];
+	referencia: string;
+	secciones: boolean;
+}
+
+const { titulo, id, filas, frases, referencia, secciones } = Astro.props;
+---
+
+<section
+	id={id}
+	class={`relative scroll-mt-24 bg-muted py-16 sm:py-20${secciones ? '' : ' full-bleed mt-8'}`}
+	aria-label="Inserción laboral"
+>
+	<div
+		class="pointer-events-none absolute inset-0 opacity-40"
+		style={`background-image:url('${link('/fondos/world_map.webp')}'); background-size:cover; background-position:center;`}
+		aria-hidden="true"
+	></div>
+	<div class="contenedor relative">
+		{secciones && titulo && <h2 class="mb-8 text-white">{titulo}</h2>}
+		<div class="grid gap-12 md:grid-cols-2 md:gap-16">
+			<ul class="list-none space-y-6 p-0">
+				{filas.map((f) => (
+					<li>
+						<div class="flex items-baseline justify-between gap-3">
+							<span class="text-sm font-medium text-white/85">{f.region}</span>
+							<span class="font-display font-semibold text-white">{f.pct}</span>
+						</div>
+						<div class="mt-2 h-2 overflow-hidden rounded-full bg-white/15">
+							<div class="h-full rounded-full bg-white" style={`width:${f.pct}`}></div>
+						</div>
+					</li>
+				))}
+			</ul>
+			<div class="space-y-5">
+				{frases.map((fr) => (
+					<p class="text-lg font-medium leading-snug text-white">{fr}</p>
+				))}
+			</div>
+		</div>
+		<Rico texto={referencia} class="mt-12 text-xs leading-relaxed text-white/60" />
+	</div>
+</section>

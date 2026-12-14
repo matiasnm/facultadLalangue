@@ -1,0 +1,20 @@
+---
+import VolverInicio from './VolverInicio.astro';
+
+interface Props {
+	codigo: string;
+	titulo: string;
+	descripcion: string;
+}
+
+const { codigo, titulo, descripcion } = Astro.props;
+---
+
+<div
+	class="contenedor flex min-h-[calc(100dvh-var(--header-h))] flex-col items-center justify-center py-20 text-center"
+>
+	<p class="font-display text-6xl font-semibold text-brand sm:text-7xl">{codigo}</p>
+	<h1 class="mt-4 text-3xl font-semibold sm:text-4xl">{titulo}</h1>
+	<p class="mt-4 max-w-xl text-ink/80 leading-relaxed">{descripcion}</p>
+	<VolverInicio variant="boton" />
+</div>

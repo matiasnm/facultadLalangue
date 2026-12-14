@@ -1,0 +1,23 @@
+---
+interface Props {
+	items: string[];
+	variante?: 'insignia' | 'sello' | 'lema';
+}
+
+const { items, variante } = Astro.props;
+---
+
+<ul class="mt-6 flex list-none flex-wrap gap-2 p-0">
+	{items.map((it) => (
+		<li
+			class:list={[
+				'rounded-full border px-4 py-1.5 text-sm font-medium',
+				variante === 'lema'
+					? 'border-brand/20 bg-brand/5 font-semibold text-brand'
+					: 'border-divider/60 bg-surface text-ink',
+			]}
+		>
+			{it}
+		</li>
+	))}
+</ul>
